@@ -207,7 +207,10 @@ function update(){
   const pb=(id,f)=>{const F1=F.find(x=>x.id===f);badge(id,`+${fp[f]??0}<small>/${F1.max}</small>`,fp[f]?'':'zero');};
   pb('teer','teer'); pb('cat','cat'); pb('earn','earn'); pb('reg','reg'); pb('status','stat'); pb('edu','edu'); pb('cred','cred');
   if(!doc){pb('wage','wage'); pb(s.mpos>=6||s.raw.mpos===''?'mpos':'mon','onexp');} else pb('mprac','prac');
-  badge('en',`语言 +${fp.lang}`,fp.lang?'':'zero'); badge('fr',`双语 +${fp.two}`,fp.two?'':'zero');
+  /* 语言：能力分 + 一门语言 5 分 记在成绩较高的那门；第二门只有英法都 ≥CLB 6 才 +5 */
+  { const m=s.fr>s.en?'fr':'en', o=m==='en'?'fr':'en', any=s.en||s.fr, both=s.en>=6&&s.fr>=6;
+    const mp=fp.lang+(any?5:0), op=both?5:0;
+    badge(m,`+${mp}<small>/20</small>`,mp?'':'zero'); badge(o,`+${op}<small>/5</small>`,op?'':'zero'); }
   Object.entries(SEC).forEach(([k,ids])=>{const a=ids.filter(i=>i in fp);$('sub-'+k).textContent=`${a.reduce((x,i)=>x+fp[i],0)} / ${a.reduce((x,i)=>x+F.find(f=>f.id===i).max,0)} 分`;});
 
   /* 资格 */
@@ -234,7 +237,7 @@ function update(){
   last={tot,max,st,rows,bad};
 }
 
-const DEF={type:'job',lic:'na',trade:'0',where:'ca',rg:'0',en:'0',fr:'0',reg:'to'};
+const DEF={type:'job',lic:'na',trade:'0',where:'ca',rg:'0',en:'0',fr:'0',reg:'to',wage:'40'};
 function apply(v){
   IDS.forEach(id=>{$(id).disabled=false;$(id).value=''});
   Object.entries({...DEF,...v}).forEach(([k,x])=>{if(k!=='exp'&&$(k))$(k).value=x;});
