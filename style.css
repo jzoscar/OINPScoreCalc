@@ -159,3 +159,20 @@ footer p{margin:4px 0;max-width:90ch}
 .card .verdict{margin:0 0 16px}
 .card .verdict p{margin:0;font-size:14.5px}
 .card .verdict h3{font-size:18px}
+.card .draw{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.card .draw h3{margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card .draw h3 small{font-weight:500;font-size:13px;color:var(--mut)}
+.dsum{margin:0 0 10px;font-weight:600;font-size:14.5px}
+.dsum.ok{color:var(--ok)}
+.drows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.drows>li{border-top:1px solid var(--line);padding-top:8px}
+.drows>li>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:baseline;font-size:14.5px}
+.drows span{color:var(--mut);font-size:13px;white-space:nowrap}
+.drows em{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}
+.drows>li.y em{color:var(--ok)}
+.drows>li.n em{color:var(--bad)}
+.drows>li.p em{color:var(--mut)}
+.drows ul{list-style:none;margin:4px 0 0;padding:0;font-size:13px;color:var(--mut);display:grid;gap:2px}
+.drows ul li.n{color:var(--bad)}
+.drows ul li::before{content:"· "}
+.nocs{font-family:"Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;line-height:1.9;word-spacing:2px}

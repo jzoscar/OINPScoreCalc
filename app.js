@@ -234,6 +234,7 @@ function update(){
   $('bars').innerHTML=GROUPS.map(([g,gn])=>{const x=gs[g]||[0,0];return `<div class="bar"><span>${gn.split(' ')[0]}</span><span class="tr"><i style="width:${x[1]?x[0]/x[1]*100:0}%"></i></span><b>${x[0]} / ${x[1]}</b></div>`}).join('');
   $('lines').innerHTML=rows.map(r=>`<tr><td class="${r[1]?'':'z'}">${r[0]}</td><td class="${r[1]?'':'z'}">${r[1]} / ${r[2]}</td></tr>`).join('');
   $('miniTot').textContent=tot; $('miniMax').textContent='/ '+max; $('miniSt').textContent=pill.textContent;
+  renderDraw(s,tot,st);
   last={tot,max,st,rows,bad};
 }
 
@@ -244,6 +245,44 @@ function apply(v){
   syncType('init'); $('exp').value=v.exp||'';
   update();
 }
+
+/* ---------- 最近一次抽取 ---------- */
+function drawCheck(d,s,tot,st){
+  const C=[]; const add=(ok,t)=>C.push([ok,t]);
+  const noc=s.raw.noc;
+  if(!/^\d{5}$/.test(noc)||s.teer===''){return {res:null,C:[[null,'请先填写 NOC']]};}
+  const tier=s.teer<=3?d.hi:d.lo;
+  if(!tier) return {res:false,C:[[false,'本场只邀请 TEER 0–3 职业']]};
+  add(tier.list.includes(noc),`NOC ${noc} ${tier.list.includes(noc)?'在':'不在'}本场清单内`);
+  add(tot>=tier.cut,`分数 ${tot}，分数线 ${tier.cut}`);
+  add(s.status===''?null:(s.status==='wp'||s.status==='sp'),'在加拿大境内持有效工签或学签');
+  if(s.type==='doc') add(null,'须在 job offer 雇主处满 12 个月；自雇医生是否适用以官方为准');
+  else add(s.raw.mpos===''?null:s.mpos>=13?true:s.mpos>=6?null:false, s.mpos>=6&&s.mpos<13?'在雇主处 6–12 个月：须刚好满 12 个月':'在 job offer 雇主处满 12 个月');
+  if(d.french) add(s.fr>=6,'法语四项 CLB 6 以上');
+  add(st==='ok'?true:st==='no'?false:null,'满足申请资格');
+  const res=C.some(c=>c[0]===false)?false:C.some(c=>c[0]===null)?null:true;
+  return {res,C};
+}
+function renderDraw(s,tot,st){
+  const R=DRAWS.map(d=>({d,...drawCheck(d,s,tot,st)}));
+  const hit=R.filter(r=>r.res===true).length;
+  $('draw').innerHTML=`<h3>对比最近一次抽取 <small>${DRAW_DATE}</small></h3>
+    <p class="dsum ${hit?'ok':''}">${hit?`你满足其中 ${hit} 场的邀请条件`:R.some(r=>r.res===null)?'还不能确定，见下方待确认项':'你不满足本轮任何一场的邀请条件'}</p>
+    <ul class="drows">${R.map(r=>{const tier=s.teer!==''&&s.teer>=4?r.d.lo:r.d.hi;
+      const show=r.res===true?[]:r.C.filter(c=>c[0]!==true);
+      return `<li class="${r.res===true?'y':r.res===false?'n':'p'}"><div><b>${r.d.name}</b><span>${tier?'分数线 '+tier.cut:'无 TEER 4–5'}</span><em>${r.res===true?'✓ 满足':r.res===false?'✕ 不满足':'? 待确认'}</em></div>${show.length?`<ul>${show.map(c=>`<li class="${c[0]===false?'n':'p'}">${esc(c[1])}</li>`).join('')}</ul>`:''}</li>`;}).join('')}</ul>
+    <p class="priv">只按本轮公布的条件比对，下一轮的职业清单和分数线可能不同。详见 <a href="#draws">最新抽取</a>。</p>`;
+}
+$('drawTitle').textContent=DRAW_DATE+' 抽取';
+$('drawCommon').textContent=DRAW_COMMON;
+$('drawTable').tBodies[0].innerHTML=DRAWS.map(d=>`<tr><td>${d.name}</td><td class="p">${d.n.toLocaleString('en-US')}</td><td class="p">${d.hi.cut}</td><td class="p">${d.lo?d.lo.cut:'—'}</td><td>${d.french?'法语 CLB 6+':'—'}</td></tr>`).join('');
+$('drawLists').innerHTML=DRAWS.map(d=>['hi','lo'].filter(k=>d[k]).map(k=>`<details><summary>${d.name} · TEER ${k==='hi'?'0–3':'4–5'} · 分数线 ${d[k].cut} · ${d[k].list.length} 个 NOC</summary><p class="nocs">${d[k].list.join('　')}</p></details>`).join('')).join('');
+$('nocFind').addEventListener('input',e=>{
+  const c=e.target.value.trim(), o=$('nocFindOut');
+  if(!/^\d{5}$/.test(c)){o.textContent='输入 NOC 后显示它是否出现在本轮各场次的清单里。';return;}
+  const f=DRAWS.flatMap(d=>['hi','lo'].filter(k=>d[k]&&d[k].list.includes(c)).map(k=>`${d.name}（分数线 ${d[k].cut}）`));
+  o.textContent=f.length?`NOC ${c} 出现在：${f.join('、')}`:`NOC ${c} 不在本轮任何一场的清单里。`;
+});
 
 /* ---------- 事件 ---------- */
 $('f').addEventListener('input',e=>{
@@ -273,7 +312,7 @@ $('copy').addEventListener('click',async()=>{
 $('miniGo').addEventListener('click',e=>{e.preventDefault();$('card').scrollIntoView({behavior:'smooth'});});
 
 /* ---------- 子页面路由 ---------- */
-const VIEWS=['calc','rules','factors','regions','schools','about'];
+const VIEWS=['calc','rules','factors','regions','draws','schools','about'];
 function route(){
   const h=location.hash.slice(1), v=VIEWS.includes(h)?h:'calc';
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
