@@ -8,6 +8,30 @@ Unofficial EOI points calculator for the Ontario Immigrant Nominee Program (OINP
 - Sub-pages: requirements, scoring factors, regions, eligible institutions, about.
 - No data is stored or sent anywhere. Pure static HTML/CSS/JS, no build step.
 
+- Latest draw page (Dec 1, 2026) and a per-draw check on the score card.
+
+## Structure
+
+```
+core/oinp-core.js   rules, presets, eligibility, scoring, draw checks (no DOM)
+core/draws.js       latest draw data (cut-offs, NOC lists)
+app.js              web UI only: reads the form, calls OINP.evaluate(), renders
+index.html, style.css
+tests/core.test.js  node tests/core.test.js
+```
+
+`core/` is UMD and ES5-safe (no `?.`, `??`, object spread), so the same files load as
+browser globals (`OINP`, `OINPDraws`) and via `require()` in a WeChat mini program:
+
+```js
+const C = require('../../core/oinp-core.js');
+const { DRAWS } = require('../../core/draws.js');
+const r = C.evaluate(Object.assign({}, C.DEF, formData), DRAWS);
+// r.status 'ok' | 'pend' | 'no', r.score.tot / r.score.max, r.score.rows, r.elig, r.draws
+```
+
+When rules or draws change, edit `core/` and run the tests; the web site and mini program both pick it up.
+
 ## Run locally
 
 Open `index.html` in a browser, or:
