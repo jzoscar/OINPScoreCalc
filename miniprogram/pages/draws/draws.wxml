@@ -1,0 +1,40 @@
+<view class="hero">
+  <view class="t">{{date}}抽取</view>
+  <view class="s">本轮共 3 场定向抽取，均只邀请 Ontario Workforce Priority 类别中持 job offer 的候选人。分数线按 job offer 的 TEER 等级分开。</view>
+</view>
+
+<view class="wrap">
+  <view wx:for="{{draws}}" wx:key="id" class="card dr">
+    <view class="dr-h"><text class="dr-n">{{item.name}}</text><text class="dr-c">邀请 {{item.n}} 人</text></view>
+    <view class="dr-g">
+      <view class="dr-x"><view class="dr-v">{{item.hi}}</view><view class="dr-l">TEER 0–3 分数线</view></view>
+      <view class="dr-x"><view class="dr-v">{{item.lo}}</view><view class="dr-l">TEER 4–5 分数线</view></view>
+      <view class="dr-x"><view class="dr-v sm">{{item.extra}}</view><view class="dr-l">额外条件</view></view>
+    </view>
+  </view>
+
+  <view class="card blk">
+    <view class="h2 first">所有场次的共同条件</view>
+    <view class="p">{{common}}</view>
+    <view class="li">NOC 必须在该场次的职业清单内，且分数达到对应 TEER 的分数线。</view>
+    <view class="li">法语人士专场另外要求法语四项 CLB 6 以上。</view>
+    <view class="li">获邀后雇主须在 14 天内递交职位批准申请，申请人须在 17 天内递交申请并付费（文件号前缀 OWP）。</view>
+  </view>
+
+  <view class="card">
+    <view class="h2x">查一下你的 NOC 在哪场</view>
+    <input class="ctl" type="number" maxlength="5" value="{{noc}}" placeholder="5 位数字，如 21232" placeholder-class="ph" bindinput="onNoc" />
+    <view class="out {{found ? 'ok' : ''}}">{{out}}</view>
+  </view>
+
+  <view class="h2x pad">各场次职业清单</view>
+  <view wx:for="{{lists}}" wx:key="k" class="fold">
+    <view class="hd" data-i="{{index}}" bindtap="toggle">
+      <view><view>{{item.title}}</view><view class="fold-sub">{{item.sub}}</view></view>
+      <text class="ar">{{item.open ? '收起' : '展开'}}</text>
+    </view>
+    <view wx:if="{{item.open}}" class="bd"><text user-select="{{true}}">{{item.nocs}}</text></view>
+  </view>
+
+  <view class="priv">来源：ontario.ca “2026 Ontario Immigrant Nominee Program Updates”（2026 年 12 月 2 日更新）。以官方页面为准。</view>
+</view>

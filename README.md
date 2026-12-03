@@ -18,6 +18,8 @@ core/draws.js       latest draw data (cut-offs, NOC lists)
 app.js              web UI only: reads the form, calls OINP.evaluate(), renders
 index.html, style.css
 tests/core.test.js  node tests/core.test.js
+miniprogram/        WeChat mini program (open this folder in WeChat DevTools)
+tests/miniprogram.test.js  node tests/miniprogram.test.js
 ```
 
 `core/` is UMD and ES5-safe (no `?.`, `??`, object spread), so the same files load as
@@ -30,7 +32,7 @@ const r = C.evaluate(Object.assign({}, C.DEF, formData), DRAWS);
 // r.status 'ok' | 'pend' | 'no', r.score.tot / r.score.max, r.score.rows, r.elig, r.draws
 ```
 
-When rules or draws change, edit `core/` and run the tests; the web site and mini program both pick it up.
+When rules or draws change, edit `core/`, run `sh scripts/sync-miniprogram.sh` (mini programs can only `require` files inside their own folder), then run both tests.
 
 ## Run locally
 

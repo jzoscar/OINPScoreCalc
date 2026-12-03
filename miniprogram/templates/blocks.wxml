@@ -1,0 +1,26 @@
+<!-- 文字内容块。用法：<import src="/templates/blocks.wxml"/> <template is="blocks" data="{{blocks: xxx}}"/> -->
+<template name="blocks">
+  <view class="blk">
+    <block wx:for="{{blocks}}" wx:key="k">
+      <view wx:if="{{item.t === 'h2'}}" class="h2 {{index === 0 ? 'first' : ''}}">{{item.x}}</view>
+      <view wx:elif="{{item.t === 'h3'}}" class="h3">{{item.x}}</view>
+      <view wx:elif="{{item.t === 'p'}}" class="p"><text user-select="{{true}}">{{item.x}}</text></view>
+      <view wx:elif="{{item.t === 'note'}}" class="note">{{item.x}}</view>
+      <view wx:elif="{{item.t === 'ul'}}">
+        <view wx:for="{{item.x}}" wx:for-item="li" wx:key="k" class="li">{{li.x}}</view>
+      </view>
+      <view wx:elif="{{item.t === 'table'}}" class="tbl">
+        <view class="tr th">
+          <view wx:for="{{item.head}}" wx:for-item="c" wx:key="k" class="td {{item.num && c.k === item.head.length - 1 ? 'num' : ''}}">{{c.x}}</view>
+        </view>
+        <view wx:for="{{item.rows}}" wx:for-item="row" wx:key="k" class="tr">
+          <view wx:for="{{row.c}}" wx:for-item="c" wx:key="k" class="td {{item.num && c.k === row.c.length - 1 ? 'num' : ''}}">{{c.x}}</view>
+        </view>
+      </view>
+      <view wx:elif="{{item.t === 'url'}}" class="p">
+        <view>{{item.x}}</view>
+        <text class="sel" user-select="{{true}}">{{item.url}}</text>
+      </view>
+    </block>
+  </view>
+</template>

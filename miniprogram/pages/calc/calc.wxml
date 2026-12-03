@@ -1,0 +1,74 @@
+<!-- 顶部固定分数条 -->
+<view class="bar" bindtap="goCard">
+  <view class="bar-l"><text class="bar-tot">{{res.tot}}</text><text class="bar-max"> / {{res.max}}</text></view>
+  <view class="pill {{res.status}}">{{res.statusText}}</view>
+  <view class="bar-go">看结果 ›</view>
+</view>
+
+<view class="hero">
+  <view class="t">Ontario Workforce Priority 打分</view>
+  <view class="s">先判断是否符合申请资格，再逐项打分。所有计算在手机上完成，不保存任何数据。</view>
+  <scroll-view class="chips" scroll-x enable-flex>
+    <view wx:for="{{presets}}" wx:key="i" class="chip {{chip === item.i ? 'on' : ''}}" data-i="{{item.i}}" bindtap="onPreset">{{item.n}}</view>
+    <view class="chip ghost" bindtap="onReset">清空</view>
+  </scroll-view>
+</view>
+
+<view class="wrap">
+  <view wx:for="{{sections}}" wx:for-item="sec" wx:key="id" class="sec">
+    <view class="sec-h"><text>{{sec.title}}</text><text class="sec-sub">{{sec.sub}}</text></view>
+    <view wx:for="{{sec.qs}}" wx:for-item="q" wx:key="id" class="q {{q.fail ? 'fail' : ''}} {{index === 0 ? 'first' : ''}}">
+      <view class="q-l">{{q.label}}</view>
+      <view class="q-c">
+        <input wx:if="{{q.input}}" class="ctl" type="number" maxlength="5" value="{{q.value}}" placeholder="5 位数字，如 10010" placeholder-class="ph" bindinput="onNoc" />
+        <picker wx:else class="ctl-w" range="{{q.labels}}" value="{{q.idx}}" data-id="{{q.pid}}" disabled="{{q.disabled}}" bindchange="onPick">
+          <view class="ctl {{q.empty ? 'ph' : ''}} {{q.disabled ? 'dis' : ''}}">
+            <text class="ctl-t">{{q.text}}</text><text class="ar">▾</text>
+          </view>
+        </picker>
+        <view wx:if="{{q.badge}}" class="pts {{q.bc}}">{{q.badge}}</view>
+      </view>
+      <view wx:if="{{q.hint}}" class="hint">{{q.hint}}</view>
+    </view>
+  </view>
+
+  <!-- 结果卡 -->
+  <view id="card" class="card res">
+    <view class="verdict {{res.status}}">
+      <view class="v-t">{{res.vTitle}}</view>
+      <view class="v-s">{{res.vText}}</view>
+      <view wx:for="{{res.vList}}" wx:key="*this" class="v-li">{{item}}</view>
+    </view>
+
+    <view class="score">
+      <text class="tot">{{res.tot}}</text><text class="max"> / {{res.max}} 分</text>
+      <view class="pill {{res.status}}">{{res.statusText}}</view>
+    </view>
+    <view class="meter"><view class="meter-i" style="width: {{res.pct}}%"></view></view>
+
+    <view wx:for="{{res.groups}}" wx:key="id" class="grp">
+      <text class="grp-n">{{item.name}}</text>
+      <view class="grp-tr"><view class="grp-i" style="width: {{item.pct}}%"></view></view>
+      <text class="grp-v">{{item.pts}} / {{item.max}}</text>
+    </view>
+
+    <view class="rows">
+      <view wx:for="{{res.rows}}" wx:key="id" class="row {{item.pts ? '' : 'z'}}">
+        <text>{{item.name}}</text><text class="row-v">{{item.pts}} / {{item.max}}</text>
+      </view>
+    </view>
+
+    <view class="draw">
+      <view class="d-h">对比最近一次抽取 <text class="d-date">{{res.draw.date}}</text></view>
+      <view class="d-sum {{res.draw.ok ? 'ok' : ''}}">{{res.draw.sum}}</view>
+      <view wx:for="{{res.draw.items}}" wx:key="id" class="d-it {{item.c}}">
+        <view class="d-row"><text class="d-n">{{item.name}}</text><text class="d-cut">{{item.cut}}</text><text class="d-m">{{item.mark}}</text></view>
+        <view wx:for="{{item.conds}}" wx:for-item="c" wx:key="k" class="d-c {{c.c}}">{{c.t}}</view>
+      </view>
+      <view class="priv">只按本轮公布的条件比对，下一轮的职业清单和分数线可能不同。详见「最新抽取」。</view>
+    </view>
+
+    <button class="share" open-type="share">分享给朋友</button>
+    <view class="priv">非官方工具，结果仅供参考，以安省政府官网为准。</view>
+  </view>
+</view>

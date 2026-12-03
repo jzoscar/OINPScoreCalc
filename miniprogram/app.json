@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/calc/calc",
+    "pages/draws/draws",
+    "pages/rules/rules",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarTitleText": "OINP 打分计算器",
+    "navigationBarBackgroundColor": "#0b1f4b",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f3f5fa",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#4d5874",
+    "selectedColor": "#e0115f",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {"pagePath": "pages/calc/calc", "text": "打分"},
+      {"pagePath": "pages/draws/draws", "text": "最新抽取"},
+      {"pagePath": "pages/rules/rules", "text": "规则"},
+      {"pagePath": "pages/about/about", "text": "关于"}
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

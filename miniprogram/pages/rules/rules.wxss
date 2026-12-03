@@ -1,0 +1,6 @@
+.note-top { font-size: 26rpx; color: var(--mut); margin: 0 4rpx 20rpx; }
+.reg { border-left: 10rpx solid var(--line); }
+.reg-h { display: flex; justify-content: space-between; align-items: baseline; }
+.reg-n { font-size: 30rpx; font-weight: 700; }
+.reg-p { font-size: 36rpx; font-weight: 800; }
+.reg-c { margin-top: 8rpx; font-size: 26rpx; color: var(--mut); }

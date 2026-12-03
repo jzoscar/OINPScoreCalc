@@ -1,0 +1,33 @@
+<import src="/templates/blocks.wxml" />
+
+<view class="hero">
+  <view class="t">Ontario Workforce Priority</view>
+  <view class="s">面向持安省雇主 job offer 的外国技术工人，以及无需 job offer 的自雇医生。任何 NOC 职业均可。</view>
+</view>
+
+<view class="wrap">
+  <view class="seg">
+    <view wx:for="{{tabs}}" wx:key="*this" class="i {{tab === index ? 'on' : ''}}" data-i="{{index}}" bindtap="onTab">{{item}}</view>
+  </view>
+
+  <view wx:if="{{tab === 0}}" class="card"><template is="blocks" data="{{blocks: rules}}" /></view>
+
+  <view wx:elif="{{tab === 1}}" class="card"><template is="blocks" data="{{blocks: factors}}" /></view>
+
+  <view wx:elif="{{tab === 2}}">
+    <view class="note-top">地区分按 job offer 中雇主填写的工作地点计算；自雇医生按 OHIP 注册的执业地址。</view>
+    <view wx:for="{{regions}}" wx:key="k" class="card reg" style="border-left-color: {{item.color}}">
+      <view class="reg-h"><text class="reg-n">{{item.name}}</text><text class="reg-p" style="color: {{item.color}}">{{item.pts}} 分</text></view>
+      <view class="reg-c">{{item.cds}}</view>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="card"><template is="blocks" data="{{blocks: schools}}" />
+      <view wx:for="{{provs}}" wx:key="k" class="fold">
+        <view class="hd" data-i="{{index}}" bindtap="toggle"><text>{{item.name}}</text><text class="ar">{{item.open ? '收起' : '展开'}}</text></view>
+        <view wx:if="{{item.open}}" class="bd">{{item.text}}</view>
+      </view>
+    </view>
+  </view>
+</view>

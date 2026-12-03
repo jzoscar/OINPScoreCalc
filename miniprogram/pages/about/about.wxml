@@ -1,0 +1,10 @@
+<import src="/templates/blocks.wxml" />
+
+<view class="hero">
+  <view class="t">关于 OINP 打分计算器</view>
+  <view class="s">一个免费的 OINP Workforce Priority EOI 打分工具。</view>
+</view>
+
+<view class="wrap">
+  <view class="card"><template is="blocks" data="{{blocks: blocks}}" /></view>
+</view>

@@ -1,0 +1,44 @@
+/* 配色与网页版一致：牛津蓝 #0b1f4b、品红 #e0115f、浅蓝面板 #f3f5fa */
+page {
+  --band: #0b1f4b; --acc: #e0115f; --ink: #121826; --mut: #4d5874; --panel: #f3f5fa; --line: #d5dbe8;
+  --ok: #0b7a4b; --bad: #c0123c; --blue: #1f4fbf;
+  background: var(--panel); color: var(--ink);
+  font-size: 30rpx; line-height: 1.6;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+view, text { box-sizing: border-box; }
+
+/* 通用页面头部 */
+.hero { background: var(--band); color: #fff; padding: 32rpx 32rpx 40rpx; }
+.hero .t { font-size: 44rpx; font-weight: 700; line-height: 1.25; }
+.hero .s { margin-top: 12rpx; font-size: 26rpx; color: #cfd8f3; }
+
+.wrap { padding: 24rpx 24rpx 48rpx; }
+.card { background: #fff; border-radius: 20rpx; border: 1rpx solid var(--line); padding: 28rpx; margin-bottom: 24rpx; }
+.priv { font-size: 24rpx; color: var(--mut); margin-top: 16rpx; }
+
+/* 分段切换 */
+.seg { display: flex; background: #fff; border-radius: 16rpx; border: 1rpx solid var(--line); padding: 6rpx; margin-bottom: 24rpx; }
+.seg .i { flex: 1; text-align: center; font-size: 26rpx; padding: 14rpx 0; border-radius: 12rpx; color: var(--mut); }
+.seg .i.on { background: var(--band); color: #fff; font-weight: 600; }
+
+/* 文字内容块（templates/blocks.wxml） */
+.blk .h2 { font-size: 34rpx; font-weight: 700; margin: 36rpx 0 12rpx; color: var(--band); }
+.blk .h2.first { margin-top: 0; }
+.blk .h3 { font-size: 30rpx; font-weight: 700; margin: 24rpx 0 8rpx; }
+.blk .p { margin: 8rpx 0; }
+.blk .note { margin: 12rpx 0; padding: 16rpx 20rpx; background: var(--panel); border-left: 6rpx solid var(--acc); border-radius: 8rpx; font-size: 26rpx; }
+.blk .li { position: relative; padding-left: 28rpx; margin: 6rpx 0; }
+.blk .li::before { content: ""; position: absolute; left: 6rpx; top: 18rpx; width: 10rpx; height: 10rpx; border-radius: 50%; background: var(--acc); }
+.blk .tbl { border: 1rpx solid var(--line); border-radius: 12rpx; overflow: hidden; margin: 12rpx 0; font-size: 26rpx; }
+.blk .tr { display: flex; border-top: 1rpx solid var(--line); }
+.blk .th { border-top: 0; }
+.blk .th { background: var(--panel); font-weight: 600; }
+.blk .td { flex: 1; padding: 14rpx 16rpx; }
+.blk .td:first-child { flex: 0 0 38%; }
+.blk .td.num { flex: 0 0 22%; text-align: right; font-weight: 700; }
+.blk .sel { color: var(--blue); word-break: break-all; }
+.fold { border: 1rpx solid var(--line); border-radius: 12rpx; margin: 12rpx 0; background: #fff; }
+.fold .hd { padding: 20rpx; display: flex; justify-content: space-between; font-weight: 600; font-size: 28rpx; }
+.fold .hd .ar { color: var(--mut); }
+.fold .bd { padding: 0 20rpx 20rpx; font-size: 26rpx; color: var(--mut); word-break: break-all; }
