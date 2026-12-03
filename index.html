@@ -54,7 +54,7 @@
       <section class="sec">
         <h2>工作<span class="sub" id="sub-work"></span></h2>
         <div class="q"><label for="noc">职位 NOC 代码</label>
-          <div class="ctl"><input type="text" id="noc" inputmode="numeric" maxlength="5" placeholder="5 位数字，如 21232"><span class="pts" id="pts-noc"></span></div>
+          <div class="ctl"><input type="text" id="noc" inputmode="numeric" maxlength="5" placeholder="5 位数字，如 21232"><select id="docnoc" aria-label="医生 NOC" hidden><option value="31102">31102 · 全科医生 / 家庭医生</option><option value="31100">31100 · 临床与实验室医学专科医生</option><option value="31101">31101 · 外科专科医生</option></select><span class="pts" id="pts-noc"></span></div>
           <span class="hint" id="nocMsg">填了会自动带出 TEER、大类和是否技工职业</span>
         </div>
         <div class="q"><label for="teer">TEER 等级</label>
@@ -63,7 +63,7 @@
         <div class="q"><label for="cat">NOC 大类</label>
           <div class="ctl"><select id="cat"><option value="">请选择</option><option value="0">0 · 管理</option><option value="1">1 · 商业、金融、行政</option><option value="2">2 · 自然与应用科学</option><option value="3">3 · 卫生</option><option value="4">4 · 教育、法律、社会、政府</option><option value="5">5 · 艺术、文化、体育</option><option value="6">6 · 销售与服务</option><option value="7">7 · 技工、运输、设备操作</option><option value="8">8 · 自然资源、农业</option><option value="9">9 · 制造与公用事业</option></select><span class="pts" id="pts-cat"></span></div>
         </div>
-        <div class="q"><label for="trade">是否技工职业</label>
+        <div class="q" id="row-trade"><label for="trade">是否技工职业</label>
           <div class="ctl"><select id="trade"><option value="0">否</option><option value="1">是（技工职业清单内）</option></select><span class="pts"></span></div>
           <span class="hint">清单：Major Group 72（726 除外）、73、82、83、93（932 除外）、Minor Group 6320、Unit Group 62200。技工职业的语言和学历门槛更低。</span>
         </div>

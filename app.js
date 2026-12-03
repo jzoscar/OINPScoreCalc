@@ -99,6 +99,16 @@ function nocInfo(c){
   const trade=(mg==='72'&&sm!=='726')||mg==='73'||mg==='82'||mg==='83'||(mg==='93'&&sm!=='932')||mi==='6320'||c==='62200';
   return {teer:t,cat:+c[0],trade,truck:c==='73300'||c==='73301'};
 }
+const DOCNOC=['31102','31100','31101'];
+/* from: 'init' 载入模板 / 'type' 切换身份 / 'docnoc' 选医生类别 */
+function syncType(from){
+  const doc=$('type').value==='doc', noc=$('noc'), cur=noc.value.trim();
+  noc.hidden=doc; $('docnoc').hidden=!doc; $('row-trade').hidden=doc;
+  if(doc){ if(from!=='docnoc'&&DOCNOC.includes(cur)) $('docnoc').value=cur; noc.value=$('docnoc').value; }
+  else if(from==='type'&&DOCNOC.includes(cur)){ noc.value=''; $('teer').value=''; $('cat').value=''; }
+  syncNoc();
+  if(doc) $('nocMsg').textContent='自雇医生已自动填好 NOC：TEER 1 · 大类 3（卫生），三种医生分数相同';
+}
 function syncNoc(){
   const c=$('noc').value.trim(), i=nocInfo(c);
   ['teer','cat','trade'].forEach(id=>$(id).disabled=!!i);
@@ -228,13 +238,15 @@ const DEF={type:'job',lic:'na',trade:'0',where:'ca',rg:'0',en:'0',fr:'0'};
 function apply(v){
   IDS.forEach(id=>{$(id).disabled=false;$(id).value=''});
   Object.entries({...DEF,...v}).forEach(([k,x])=>{if(k!=='exp'&&$(k))$(k).value=x;});
-  syncNoc(); $('exp').value=v.exp||'';
+  syncType('init'); $('exp').value=v.exp||'';
   update();
 }
 
 /* ---------- 事件 ---------- */
 $('f').addEventListener('input',e=>{
   if(e.target.id==='noc') syncNoc();
+  if(e.target.id==='type') syncType('type');
+  if(e.target.id==='docnoc') syncType('docnoc');
   if(e.target.id==='teer') syncExp();
   document.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'));
   update();
