@@ -121,10 +121,18 @@ function syncExp(){
   const t=$('teer').value, el=$('exp'), cur=el.value, low=t!==''&&+t>=4;
   const o = low
     ? [['','请选择'],['nine','递交前 2 年内，职位内累计全职 ≥9 个月'],['none','不满足']]
-    : [['','请选择'],['six','递交前 12 个月内，职位内连续全职 ≥6 个月'],['grad3','安省应届生：职位内连续全职 ≥3 个月'],['two','递交前 5 年内，同 NOC 累计全职 ≥2 年'],['none','以上都不满足']];
+    : [['','请选择'],['two','递交前 5 年内，同 NOC 累计全职 ≥2 年'],['six','递交前 12 个月内，职位内连续全职 ≥6 个月'],['grad3','安省应届生：职位内连续全职 ≥3 个月'],['none','以上都不满足']];
   el.innerHTML=o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
   el.value = o.some(x=>x[0]===cur)?cur:'';
   $('expHint').textContent = low ? 'TEER 4、5 职位只有这一条路径。' : '职位需要强制执照且你已持有，可免工作经验（卡车/巴士司机除外）。';
+}
+
+/* 选了工作经验路径后，把“在 job offer 职位已全职工作”带到对应档位（已选更高的不改） */
+const EXP_MPOS={two:25,six:6,nine:6,grad3:3};
+function syncMpos(){
+  const need=EXP_MPOS[$('exp').value], m=$('mpos');
+  if(need===undefined) return;
+  if(m.value===''||+m.value<need) m.value=String(need);
 }
 
 /* ---------- 读取 ---------- */
@@ -290,6 +298,7 @@ $('f').addEventListener('input',e=>{
   if(e.target.id==='type') syncType('type');
   if(e.target.id==='docnoc') syncType('docnoc');
   if(e.target.id==='teer') syncExp();
+  if(e.target.id==='exp') syncMpos();
   document.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'));
   update();
 });
