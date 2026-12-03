@@ -8,7 +8,7 @@
 <view class="hero">
   <view class="t">Ontario Workforce Priority 打分</view>
   <view class="s">先判断是否符合申请资格，再逐项打分。所有计算在手机上完成，不保存任何数据。</view>
-  <scroll-view class="chips" scroll-x enable-flex>
+  <scroll-view class="chips" scroll-x>
     <view wx:for="{{presets}}" wx:key="i" class="chip {{chip === item.i ? 'on' : ''}}" data-i="{{item.i}}" bindtap="onPreset">{{item.n}}</view>
     <view class="chip ghost" bindtap="onReset">清空</view>
   </scroll-view>
