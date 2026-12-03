@@ -73,8 +73,8 @@ const PROV = [
 $('provs').innerHTML = PROV.map(p=>`<details><summary>${p[0]}</summary><p>${p[1]}</p></details>`).join('');
 
 const PRESETS = [
-  {n:'安省应届硕士',v:{type:'job',noc:'',joft:'1',joemp:'1',lic:'na',rg:'1',exp:'grad3',en:'9',fr:'0',edu:'master',where:'ca',status:'wp',intent:'1',wage:'35',mpos:'3',mon:'6',earn:'30000',cred:'1',reg:'gta'}},
-  {n:'工作 2 年（本科+工签）',v:{type:'job',noc:'10010',joft:'1',joemp:'1',lic:'na',rg:'1',exp:'six',en:'9',fr:'0',edu:'bach',where:'ca',status:'wp',intent:'1',wage:'25',mpos:'25',mon:'25',earn:'50000',cred:'1',reg:'to'}},
+  {n:'安省应届硕士',v:{type:'job',noc:'',joft:'1',joemp:'1',lic:'na',rg:'1',exp:'grad3',en:'9',fr:'0',edu:'master',where:'ca',status:'wp',intent:'1',wage:'40',mpos:'3',mon:'6',earn:'30000',cred:'1',reg:'gta'}},
+  {n:'工作 2 年（本科+工签）',v:{type:'job',noc:'10010',joft:'1',joemp:'1',lic:'na',rg:'1',exp:'two',en:'9',fr:'0',edu:'bach',where:'ca',status:'wp',intent:'1',wage:'40',mpos:'25',mon:'25',earn:'50000',cred:'1',reg:'to'}},
   {n:'技工（焊工）',v:{type:'job',noc:'72106',joft:'1',joemp:'1',lic:'na',rg:'0',exp:'two',en:'5',fr:'0',edu:'hs',where:'eca',status:'wp',intent:'1',wage:'30',mpos:'13',mon:'13',earn:'50000',cred:'0',reg:'sw'}},
   {n:'海外工程师',v:{type:'job',noc:'21300',joft:'1',joemp:'1',lic:'na',rg:'0',exp:'two',en:'9',fr:'6',edu:'master',where:'eca',status:'out',intent:'1',wage:'40',mpos:'0',mon:'0',earn:'0',cred:'0',reg:'east'}},
   {n:'护理助理 PSW',v:{type:'job',noc:'33102',joft:'1',joemp:'1',lic:'na',rg:'0',exp:'six',en:'6',fr:'0',edu:'dip',where:'ca',status:'wp',intent:'1',wage:'20',mpos:'6',mon:'13',earn:'30000',cred:'1',reg:'north'}},
