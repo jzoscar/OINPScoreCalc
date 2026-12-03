@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OINPScoreCalc</title>
+<meta name="description" content="OINPScoreCalc：安省 OINP Ontario Workforce Priority 雇主担保类别 EOI 打分计算器（非官方）。资格筛选 + 全部打分因素，一页完成，不保存数据。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <a class="brand" href="#calc"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#e0115f"/><path d="M8 15l4 4 8-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>OINPScoreCalc <i>非官方</i></a>
+    <nav aria-label="页面">
+      <a href="#calc">打分计算</a>
+      <a href="#rules">申请条件</a>
+      <a href="#factors">打分因素</a>
+      <a href="#regions">地区划分</a>
+      <a href="#schools">合格院校</a>
+      <a href="#about">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ 打分计算 ============ -->
+<section id="v-calc" class="view">
+  <div class="hero band">
+    <div class="wrap">
+      <h1>OINP Workforce Priority EOI 打分</h1>
+      <p>先用几道题确认你是否符合打分资格，再逐项计算 EOI 分数。所有因素都在这一页，改任何一项，右侧分数即时更新。</p>
+      <div class="chips" id="presets"><span>快速模板</span></div>
+    </div>
+  </div>
+
+  <div class="band"><div class="wrap main">
+    <form id="f" autocomplete="off" onsubmit="return false">
+      <!-- A. 资格 -->
+      <section class="sec" id="secA">
+        <h2>第一步 · 资格筛选 <small>不符合则无法参与打分</small></h2>
+        <p class="lead">依据 Ontario Workforce Priority stream 的申请人要求。题目会根据你的 TEER 等级自动调整。</p>
+
+        <div class="q"><span class="ql">申请身份</span>
+          <div class="seg">
+            <label><input type="radio" name="type" id="type-job" value="job" checked>持安省雇主 job offer</label>
+            <label><input type="radio" name="type" id="type-doc" value="doc">自雇医生（无 job offer）</label>
+          </div>
+        </div>
+
+        <div class="q"><label for="noc">Job offer 的 NOC 代码</label>
+          <div><input type="text" id="noc" inputmode="numeric" maxlength="5" placeholder="5 位数字，如 21232"><div id="nocMsg" class="tag">输入后自动判断 TEER、大类和是否技工职业</div></div>
+        </div>
+        <div class="q"><span class="ql">TEER / 大类</span>
+          <div class="pair">
+            <select id="teer" aria-label="TEER 等级"><option value="">TEER 等级</option><option value="0">TEER 0</option><option value="1">TEER 1</option><option value="2">TEER 2</option><option value="3">TEER 3</option><option value="4">TEER 4</option><option value="5">TEER 5</option></select>
+            <select id="cat" aria-label="NOC 大类"><option value="">NOC 大类</option><option value="0">0 · 管理</option><option value="1">1 · 商业金融行政</option><option value="2">2 · 自然与应用科学</option><option value="3">3 · 卫生</option><option value="4">4 · 教育法律社会政府</option><option value="5">5 · 艺术文化体育</option><option value="6">6 · 销售与服务</option><option value="7">7 · 技工运输设备操作</option><option value="8">8 · 自然资源农业</option><option value="9">9 · 制造与公用事业</option></select>
+          </div>
+          <span class="hint">TEER 是 NOC 第 2 位数字，大类是第 1 位。填了 NOC 会自动带入。</span>
+        </div>
+        <label class="ck" id="tradeRow"><input type="checkbox" id="trade"><span>职位属于“技工职业清单”（Major Group 72（726 除外）、73、82、83、93（932 除外）、6320、62200）</span></label>
+
+        <div id="jobQ">
+          <label class="ck"><input type="checkbox" id="joft"><span>Job offer 为<b>安省境内全职、永久</b>职位，雇主已在雇主门户提交 job offer</span></label>
+          <label class="ck"><input type="checkbox" id="joemp"><span>雇主符合要求：经营满 3 年、在安省有工作场所、无未结劳工/安全令，且不是安省公务员体系（OPS）</span></label>
+          <div class="q"><label for="lic">职位是否需要执照</label>
+            <div><select id="lic"><option value="na">不需要强制执照/授权</option><option value="yes">需要，我已持有有效执照</option><option value="no">需要，但我还没有</option></select></div>
+          </div>
+          <label class="ck"><input type="checkbox" id="rg"><span>我是<b>近 3 年安省毕业生</b>：毕业于安省合格院校，学历为 ≥2 年全日制学位/文凭、安省学院研究生证书（OCGC）、硕士或博士</span></label>
+          <div class="q"><label for="exp">工作经验要求</label>
+            <div><select id="exp"></select></div>
+            <span class="hint" id="expHint"></span>
+          </div>
+        </div>
+
+        <div id="docQ" hidden>
+          <label class="ck"><input type="checkbox" id="ohip"><span>持有 OHIP 计费号码（可按《健康保险法》获得公费医疗付款）</span></label>
+          <label class="ck"><input type="checkbox" id="cpso"><span>持有 CPSO 独立执业、学术执业或临时注册证书，且会员资格良好</span></label>
+          <label class="ck"><input type="checkbox" id="pg"><span>我只持有毕业后教育执照（postgraduate education licence）</span></label>
+        </div>
+
+        <div class="q"><span class="ql">语言成绩（四项中最低 CLB）</span>
+          <div class="pair">
+            <select id="en" aria-label="英语最低 CLB"><option value="0">英语：无成绩</option><option value="3">英语 CLB 3 或以下</option><option value="4">英语 CLB 4</option><option value="5">英语 CLB 5</option><option value="6">英语 CLB 6</option><option value="7">英语 CLB 7</option><option value="8">英语 CLB 8</option><option value="9">英语 CLB 9+</option></select>
+            <select id="fr" aria-label="法语最低 CLB"><option value="0">法语：无成绩</option><option value="3">法语 CLB 3 或以下</option><option value="4">法语 CLB 4</option><option value="5">法语 CLB 5</option><option value="6">法语 CLB 6</option><option value="7">法语 CLB 7</option><option value="8">法语 CLB 8</option><option value="9">法语 CLB 9+</option></select>
+          </div>
+          <span class="hint">认可 IELTS General、CELPIP General、PTE Core、TEF/TCF Canada；考试日期须在递交前 2 年内。</span>
+        </div>
+        <div class="q"><label for="edu">最高学历</label>
+          <div class="pair"><select id="edu"></select>
+            <select id="where" aria-label="学历来源"><option value="ca">加拿大院校</option><option value="eca">海外学历，有 5 年内 ECA</option><option value="noeca">海外学历，没有 ECA</option></select></div>
+        </div>
+        <div class="q"><label for="status">在加拿大的身份</label>
+          <div><select id="status"><option value="wp">有效工签（含维持身份）</option><option value="sp">有效学签</option><option value="vr">访客身份</option><option value="out">人在加拿大境外</option><option value="none">在加拿大但无合法身份</option></select></div>
+        </div>
+        <label class="ck" id="intentRow"><input type="checkbox" id="intent"><span>我计划获得永居后在安省生活和工作</span></label>
+
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </section>
+
+      <!-- B. 打分 -->
+      <section class="sec" id="secB">
+        <h2>第二步 · 详细打分 <small>满分 <span id="maxB">132</span></small></h2>
+        <p class="lead">共 4 类 11 项。标“自动”的因素由第一步答案带入，其余在卡片中填写。</p>
+        <p class="dimnote">你目前不符合资格，以下分数仅供参考，不能用于注册 EOI。</p>
+        <div id="groups"></div>
+      </section>
+    </form>
+
+    <aside class="card" id="card" aria-live="polite">
+      <div class="head">
+        <div class="lbl">预估 EOI 总分</div>
+        <div class="total"><span class="num" id="tot">0</span><small>/ <span id="max">132</span> 分</small></div>
+        <span class="pill" id="pill">待填写</span>
+        <div class="meter"><i id="meterBar" style="width:0"></i></div>
+      </div>
+      <div class="body">
+        <div class="bars" id="bars"></div>
+        <table class="lines"><tbody id="lines"></tbody></table>
+        <div class="acts">
+          <button type="button" class="btn pri" id="copy">复制结果</button>
+          <button type="button" class="btn" id="reset">清空</button>
+        </div>
+        <p class="priv">数据只在你的浏览器中计算，不保存、不上传。邀请分数线每轮不同，以官方公布为准。</p>
+      </div>
+    </aside>
+  </div></div>
+
+  <section class="band intro">
+    <div class="wrap">
+      <h2>规则速览</h2>
+      <div class="cols">
+        <div><h3>流程</h3><p>雇主先在雇主门户提交 job offer → 你在 30 天内注册 EOI 并获得分数 → 获邀后雇主 14 天内、你 17 天内递交申请 → 获提名后 6 个月内向 IRCC 申请永居。</p></div>
+        <div><h3>资格看 TEER</h3><p>TEER 0–3 与 TEER 4–5 的工作经验、语言、学历要求不同。技工职业语言和学历门槛更低。详见 <a href="#rules">申请条件</a>。</p></div>
+        <div><h3>分数怎么来</h3><p>就业 72 分、教育 20 分、语言 25 分、地区 15 分。Toronto 地区 0 分，北安省 15 分。详见 <a href="#factors">打分因素</a>。</p></div>
+        <div><h3>打分 ≠ 资格</h3><p>打分因素和申请资格是两回事。获邀后必须为每项声称的得分提供证明，且满足全部申请条件。</p></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ 申请条件 ============ -->
+<section id="v-rules" class="view band" hidden>
+  <div class="doc">
+    <h1>申请条件</h1>
+    <p class="sub">Ontario Workforce Priority stream：面向持安省雇主 job offer 的外国技术工人，以及无需 job offer 的自雇医生。任何 NOC 职业均可。</p>
+
+    <h2>申请人需同时满足</h2>
+    <ul>
+      <li>雇主已注册项目，并为你的职位提交职位批准申请（且必须获批）。</li>
+      <li>收到邀请（ITA）并在截止日期前递交申请。</li>
+      <li>为 EOI 中声称的打分因素提供证明文件。</li>
+      <li>满足工作经验（或强制执照）、执照、语言、学历、合法身份（如在加）和在安省定居意向等要求。</li>
+    </ul>
+    <p class="note">TEER 等级 = 5 位 NOC 代码的第 2 位。例如 13102 薪资管理员是 TEER 3。</p>
+
+    <h2>工作经验</h2>
+    <h3>TEER 0、1、2、3（满足其一）</h3>
+    <div class="scroll"><table class="t"><thead><tr><th>路径</th><th>要求</th></tr></thead><tbody>
+      <tr><td>职位内 6 个月</td><td>递交前 12 个月内，在 job offer 职位（同雇主、同 NOC、同地点）连续全职带薪工作至少 6 个月。</td></tr>
+      <tr><td>安省应届生 3 个月</td><td>近 3 年安省合格院校毕业（≥2 年学位/文凭、OCGC、硕士、博士），递交前 12 个月内在 job offer 职位连续全职 ≥3 个月。</td></tr>
+      <tr><td>同 NOC 2 年</td><td>递交前 5 年内，在同一 NOC 累计全职带薪 2 年（或同等兼职）。223 可用 213 经验；33103 可用 31120；33102 可用 32101 或 31301。</td></tr>
+      <tr><td>强制执照</td><td>职位按安省或联邦法律要求执照，且你持有有效执照，则无需证明工作经验。</td></tr>
+    </tbody></table></div>
+    <p>全职 = 每周至少 30 小时带薪工作；两年至少 3,120 小时。兼职等同：一份工每周 ≥15 小时、4 年内累计 3,120 小时；或多份工合计每周 ≥30 小时、2 年内 3,120 小时。</p>
+    <p class="note"><b>卡车司机（73300）与巴士/地铁司机（73301）</b>：无论是否持照或是应届生，都必须满足“职位内连续 6 个月”。</p>
+    <h3>TEER 4、5</h3>
+    <p>递交前 2 年内，在 job offer 职位累计全职带薪至少 9 个月。</p>
+    <p>说明：只算递交时已完成的经验；累计经验允许中断；正常休假、病假不算中断，长期休假算中断。注册 EOI 时就必须满足全部条件。</p>
+
+    <h2>执照或授权</h2>
+    <p>如职位依法需要执照/授权，递交时及整个提名期间都必须持有安省或加拿大相应监管机构的有效执照。</p>
+
+    <h2>语言</h2>
+    <div class="scroll"><table class="t"><thead><tr><th>职位</th><th>最低要求（四项均达到）</th></tr></thead><tbody>
+      <tr><td>TEER 0–3，非技工职业</td><td>CLB 6</td></tr>
+      <tr><td>TEER 0–3，技工职业</td><td>CLB 5</td></tr>
+      <tr><td>TEER 0–3，近 3 年安省毕业生</td><td>免语言考试（≥2 年学位/文凭、OCGC、硕士、博士）</td></tr>
+      <tr><td>TEER 4–5</td><td>CLB 4</td></tr>
+    </tbody></table></div>
+    <p>考试须在递交前 2 年内。英语：IELTS General Training（不接受 Academic 和 One Skill Retake）、CELPIP General（需选择 IRCC purposes）、PTE Core（不接受 PTE Academic）。法语：TEF Canada、TCF Canada。</p>
+    <h3>技工职业清单</h3>
+    <ul>
+      <li>Major Group 72 技术行业及运输管理（不含 Sub-Major Group 726）</li>
+      <li>Major Group 73 一般行业</li>
+      <li>Major Group 82 自然资源、农业及相关生产主管</li>
+      <li>Major Group 83 自然资源及相关生产职业</li>
+      <li>Major Group 93 中央控制和过程操作员、飞机装配（不含 Sub-Major Group 932）</li>
+      <li>Minor Group 6320 厨师、屠夫、面包师</li>
+      <li>Unit Group 62200 主厨（Chefs）</li>
+    </ul>
+
+    <h2>学历</h2>
+    <div class="scroll"><table class="t"><thead><tr><th>职位</th><th>要求（满足其一）</th></tr></thead><tbody>
+      <tr><td>TEER 0–3，非技工</td><td>至少 1 年全日制的专上学位或文凭（加拿大合格院校或海外同等学历）</td></tr>
+      <tr><td>TEER 0–3，技工</td><td>加拿大高中文凭或海外同等学历</td></tr>
+      <tr><td>NOC 33102 护理助理</td><td>安省学院至少 1 年全日制的证书</td></tr>
+      <tr><td>需要强制执照的职位</td><td>持有该执照即可（73300、73301 除外）</td></tr>
+      <tr><td>TEER 4–5</td><td>加拿大高中文凭或海外同等学历</td></tr>
+    </tbody></table></div>
+    <p>1 年全日制 = 每周至少 15 小时授课、两个学期（含课程内实习）。海外学历需要递交时不满 5 年的 ECA 报告，机构包括 WES、ICAS、ICES、IQAS、多伦多大学 CES、MCC（医生）、PEBC（药剂师）。</p>
+
+    <h2>合法身份与定居意向</h2>
+    <p>在加拿大境内申请须有合法身份：访客记录、学签或工签。维持身份（已在到期前申请续签）可以申请。须有在安省生活和工作的意向，例如在安省工作、求职、学习、做义工、租房或买房、人脉和家庭联系等。</p>
+
+    <h2>雇主与 job offer 要求</h2>
+    <ul>
+      <li>雇主经营满 3 年，你的工作地点在安省；无《就业标准法》或《职业健康与安全法》未结命令。</li>
+      <li>按工作地点满足营业额和加拿大公民/永居全职员工人数要求。</li>
+      <li>如你在境外或在安省以外工作，雇主须证明已努力招聘本地人。</li>
+      <li>安省公务员体系（OPS）及其机构不参与；其他不由 OPS 员工组成的政府雇主可能符合。</li>
+      <li>Job offer 须为安省全职、永久职位，对业务确有急需，不影响劳资纠纷，并达到所在地区的工资水平。</li>
+      <li>自雇或合同服务关系不符合资格（自雇医生除外）。</li>
+    </ul>
+
+    <h2>自雇医生</h2>
+    <p>持 OHIP 计费号码，并持有 CPSO 独立执业、学术执业或临时注册证书且会员资格良好，即无需满足其他申请人要求，也不涉及雇主要求。只持毕业后教育执照者不能以自雇医生申请，但可凭安省雇主 job offer 申请。时薪因素不适用。</p>
+
+    <h2>时间线</h2>
+    <div class="scroll"><table class="t"><thead><tr><th>节点</th><th>期限</th></tr></thead><tbody>
+      <tr><td>雇主提交 job offer 后注册 EOI</td><td>30 个日历日内</td></tr>
+      <tr><td>雇主递交职位批准申请</td><td>ITA 后 14 个日历日内</td></tr>
+      <tr><td>申请人递交并付费</td><td>ITA 后 17 个日历日内，且须在雇主递交之后</td></tr>
+      <tr><td>获提名后向 IRCC 递交永居</td><td>6 个月内</td></tr>
+      <tr><td>Express Entry 提名接受/拒绝</td><td>30 个日历日内；接受后加 600 分，获邀后 60 天内递交</td></tr>
+    </tbody></table></div>
+    <p>TEER 0–3（含自雇医生）可选择通过 Express Entry 提名，须满足联邦 EE 条件并保持档案有效。提名附带条件，期间离职或条件不满足可能被取消。</p>
+  </div>
+</section>
+
+<!-- ============ 打分因素 ============ -->
+<section id="v-factors" class="view band" hidden>
+  <div class="doc">
+    <h1>打分因素</h1>
+    <p class="sub">注册 EOI 后按以下 11 项打分，满分 132（自雇医生无时薪项，满分 117）。获邀后须为每项得分提供证明。</p>
+    <div id="factorTables"></div>
+  </div>
+</section>
+
+<!-- ============ 地区 ============ -->
+<section id="v-regions" class="view band" hidden>
+  <div class="doc">
+    <h1>地区划分</h1>
+    <p class="sub">地区分按 job offer 中雇主填写的工作地点计算；自雇医生按 OHIP 注册的执业地址。</p>
+    <div class="regions" id="regionCards"></div>
+  </div>
+</section>
+
+<!-- ============ 院校 ============ -->
+<section id="v-schools" class="view band" hidden>
+  <div class="doc">
+    <h1>合格院校</h1>
+    <p class="sub">“加拿大学历数量”只计合格院校、至少 1 年全日制的专上学历。“安省毕业生”相关豁免只认安省合格院校。</p>
+    <h2>安省合格院校</h2>
+    <h3>学院</h3>
+    <ul class="inst"><li>Algonquin College</li><li>Cambrian College</li><li>Canadore College</li><li>Centennial College</li><li>Collège Boréal</li><li>Conestoga College</li><li>Confederation College</li><li>Durham College</li><li>Fanshawe College</li><li>Fleming College</li><li>George Brown Polytechnic</li><li>Georgian College</li><li>Humber Polytechnic</li><li>La Cité collégiale</li><li>Lambton College</li><li>Loyalist College</li><li>Michener Institute of Education at UHN</li><li>Mohawk College</li><li>Niagara College</li><li>Northern College</li><li>Royal Military College of Canada</li><li>Sault College</li><li>Seneca Polytechnic</li><li>Sheridan College</li><li>St. Clair College</li><li>St. Lawrence College</li></ul>
+    <h3>大学</h3>
+    <ul class="inst"><li>Algoma University</li><li>Brock University</li><li>Carleton University</li><li>Lakehead University</li><li>Laurentian University</li><li>McMaster University</li><li>Nipissing University</li><li>OCAD University</li><li>Queen’s University</li><li>Toronto Metropolitan University</li><li>Trent University</li><li>Université de l’Ontario français</li><li>University of Guelph</li><li>Université de Hearst</li><li>Ontario Tech University (UOIT)</li><li>University of Ottawa</li><li>University of Sudbury</li><li>University of Toronto</li><li>University of Waterloo</li><li>University of Windsor</li><li>Western University</li><li>Wilfrid Laurier University</li><li>York University</li></ul>
+    <h3>原住民学院</h3>
+    <ul class="inst"><li>Six Nations Polytechnic</li></ul>
+
+    <h2>其他省份合格院校</h2>
+    <div id="provs"></div>
+  </div>
+</section>
+
+<!-- ============ 关于 ============ -->
+<section id="v-about" class="view band" hidden>
+  <div class="doc">
+    <h1>关于 OINPScoreCalc</h1>
+    <p class="sub">一个免费、开放的 OINP Workforce Priority EOI 打分工具。</p>
+    <h2>不保存任何数据</h2>
+    <p>所有计算都在你的浏览器里完成。本站不使用 cookie、不写入本地存储、不发送任何网络请求记录你的答案。关闭或刷新页面，数据即消失。</p>
+    <h2>免责声明</h2>
+    <p>本站为<b>非官方</b>工具，与安省政府、OINP 或 IRCC 无任何关联。结果仅供参考，不构成移民或法律建议。规则依据安省政府官网 Ontario Workforce Priority stream 页面（2026 年 11 月 18 日更新）整理，如有出入以《Ontario Immigration Act, 2015》及其条例（O. Reg. 422/17）和官网为准。</p>
+    <h2>官方信息</h2>
+    <ul>
+      <li><a href="https://www.ontario.ca/page/ontario-workforce-priority-stream" rel="noopener">Ontario Workforce Priority stream 官方页面</a></li>
+      <li><a href="https://www.ontario.ca/document/oinp-document-checklists" rel="noopener">OINP 文件清单</a></li>
+      <li><a href="https://www.ontario.ca/page/oinp-employer-job-offer-streams-employer-guide" rel="noopener">雇主指南</a></li>
+      <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/find-national-occupation-code.html" rel="noopener">查询 NOC 代码</a></li>
+      <li><a href="https://www.ontario.ca/page/report-fraud-ontario-immigrant-nominee-program-oinp" rel="noopener">向 OINP 举报欺诈</a></li>
+    </ul>
+    <p>OINP 咨询电话（周一至周五 9:00–17:00）：416-327-0374，北美免费 1-866-214-6820。</p>
+  </div>
+</section>
+</main>
+
+<div class="mini" id="mini"><div><span class="num" id="miniTot">0</span> <span id="miniMax">/ 132</span> · <span id="miniSt">待填写</span></div><a href="#card" id="miniGo">查看明细</a></div>
+
+<footer class="band"><div class="wrap">
+  <p><b>OINPScoreCalc</b> · 非官方 OINP 打分工具，仅供参考 · 数据不保存</p>
+  <p>规则来源：ontario.ca（2026-11-18 更新）。以官方最新公布为准。</p>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
