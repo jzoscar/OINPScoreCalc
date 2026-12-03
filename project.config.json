@@ -1,0 +1,29 @@
+{
+  "description": "OINP Workforce Priority 打分计算器（非官方）。从仓库根目录导入时使用；也可以直接导入 miniprogram/ 目录",
+  "projectname": "OINPScoreCalc",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "libVersion": "3.3.4",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true,
+    "ignoreUploadUnusedFiles": true
+  },
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "file",
+        "value": "miniprogram/README.md"
+      }
+    ]
+  },
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "miniprogramRoot": "miniprogram/"
+}
