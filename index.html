@@ -31,81 +31,121 @@
   <div class="hero band">
     <div class="wrap">
       <h1>OINP Workforce Priority EOI 打分</h1>
-      <p>先用几道题确认你是否符合打分资格，再逐项计算 EOI 分数。所有因素都在这一页，改任何一项，右侧分数即时更新。</p>
+      <p>按身份、工作、学历、语言回答下面的问题。右侧会即时显示你是否符合资格，以及每一项的得分。</p>
       <div class="chips" id="presets"><span>快速模板</span></div>
     </div>
   </div>
 
   <div class="band"><div class="wrap main">
     <form id="f" autocomplete="off" onsubmit="return false">
-      <!-- A. 资格 -->
-      <section class="sec" id="secA">
-        <h2>第一步 · 资格筛选 <small>不符合则无法参与打分</small></h2>
-        <p class="lead">依据 Ontario Workforce Priority stream 的申请人要求。题目会根据你的 TEER 等级自动调整。</p>
+      <section class="sec">
+        <h2>你的身份<span class="sub" id="sub-who"></span></h2>
+        <div class="q"><label for="type">申请身份</label>
+          <div class="ctl"><select id="type"><option value="job">持安省雇主 job offer 的外国工人</option><option value="doc">自雇医生（无 job offer）</option></select><span class="pts" id="pts-type"></span></div>
+        </div>
+        <div class="q"><label for="status">在加拿大的身份</label>
+          <div class="ctl"><select id="status"><option value="">请选择</option><option value="wp">有效工签（含维持身份）</option><option value="sp">有效学签</option><option value="vr">访客身份</option><option value="out">人在加拿大境外</option><option value="none">在加拿大但无合法身份</option></select><span class="pts" id="pts-status"></span></div>
+        </div>
+        <div class="q" id="row-intent"><label for="intent">获得永居后在安省生活工作</label>
+          <div class="ctl"><select id="intent"><option value="">请选择</option><option value="1">是，计划留在安省</option><option value="0">否</option></select><span class="pts" id="pts-intent"></span></div>
+        </div>
+      </section>
 
-        <div class="q"><span class="ql">申请身份</span>
-          <div class="seg">
-            <label><input type="radio" name="type" id="type-job" value="job" checked>持安省雇主 job offer</label>
-            <label><input type="radio" name="type" id="type-doc" value="doc">自雇医生（无 job offer）</label>
-          </div>
+      <section class="sec">
+        <h2>工作<span class="sub" id="sub-work"></span></h2>
+        <div class="q"><label for="noc">职位 NOC 代码</label>
+          <div class="ctl"><input type="text" id="noc" inputmode="numeric" maxlength="5" placeholder="5 位数字，如 21232"><span class="pts" id="pts-noc"></span></div>
+          <span class="hint" id="nocMsg">填了会自动带出 TEER、大类和是否技工职业</span>
         </div>
-
-        <div class="q"><label for="noc">Job offer 的 NOC 代码</label>
-          <div><input type="text" id="noc" inputmode="numeric" maxlength="5" placeholder="5 位数字，如 21232"><div id="nocMsg" class="tag">输入后自动判断 TEER、大类和是否技工职业</div></div>
+        <div class="q"><label for="teer">TEER 等级</label>
+          <div class="ctl"><select id="teer"><option value="">请选择</option><option value="0">TEER 0</option><option value="1">TEER 1</option><option value="2">TEER 2</option><option value="3">TEER 3</option><option value="4">TEER 4</option><option value="5">TEER 5</option></select><span class="pts" id="pts-teer"></span></div>
         </div>
-        <div class="q"><span class="ql">TEER / 大类</span>
-          <div class="pair">
-            <select id="teer" aria-label="TEER 等级"><option value="">TEER 等级</option><option value="0">TEER 0</option><option value="1">TEER 1</option><option value="2">TEER 2</option><option value="3">TEER 3</option><option value="4">TEER 4</option><option value="5">TEER 5</option></select>
-            <select id="cat" aria-label="NOC 大类"><option value="">NOC 大类</option><option value="0">0 · 管理</option><option value="1">1 · 商业金融行政</option><option value="2">2 · 自然与应用科学</option><option value="3">3 · 卫生</option><option value="4">4 · 教育法律社会政府</option><option value="5">5 · 艺术文化体育</option><option value="6">6 · 销售与服务</option><option value="7">7 · 技工运输设备操作</option><option value="8">8 · 自然资源农业</option><option value="9">9 · 制造与公用事业</option></select>
-          </div>
-          <span class="hint">TEER 是 NOC 第 2 位数字，大类是第 1 位。填了 NOC 会自动带入。</span>
+        <div class="q"><label for="cat">NOC 大类</label>
+          <div class="ctl"><select id="cat"><option value="">请选择</option><option value="0">0 · 管理</option><option value="1">1 · 商业、金融、行政</option><option value="2">2 · 自然与应用科学</option><option value="3">3 · 卫生</option><option value="4">4 · 教育、法律、社会、政府</option><option value="5">5 · 艺术、文化、体育</option><option value="6">6 · 销售与服务</option><option value="7">7 · 技工、运输、设备操作</option><option value="8">8 · 自然资源、农业</option><option value="9">9 · 制造与公用事业</option></select><span class="pts" id="pts-cat"></span></div>
         </div>
-        <label class="ck" id="tradeRow"><input type="checkbox" id="trade"><span>职位属于“技工职业清单”（Major Group 72（726 除外）、73、82、83、93（932 除外）、6320、62200）</span></label>
+        <div class="q"><label for="trade">是否技工职业</label>
+          <div class="ctl"><select id="trade"><option value="0">否</option><option value="1">是（技工职业清单内）</option></select><span class="pts"></span></div>
+          <span class="hint">清单：Major Group 72（726 除外）、73、82、83、93（932 除外）、Minor Group 6320、Unit Group 62200。技工职业的语言和学历门槛更低。</span>
+        </div>
 
         <div id="jobQ">
-          <label class="ck"><input type="checkbox" id="joft"><span>Job offer 为<b>安省境内全职、永久</b>职位，雇主已在雇主门户提交 job offer</span></label>
-          <label class="ck"><input type="checkbox" id="joemp"><span>雇主符合要求：经营满 3 年、在安省有工作场所、无未结劳工/安全令，且不是安省公务员体系（OPS）</span></label>
-          <div class="q"><label for="lic">职位是否需要执照</label>
-            <div><select id="lic"><option value="na">不需要强制执照/授权</option><option value="yes">需要，我已持有有效执照</option><option value="no">需要，但我还没有</option></select></div>
+          <div class="q"><label for="joft">Job offer 是安省全职、永久职位</label>
+            <div class="ctl"><select id="joft"><option value="">请选择</option><option value="1">是</option><option value="0">否</option></select><span class="pts" id="pts-joft"></span></div>
           </div>
-          <label class="ck"><input type="checkbox" id="rg"><span>我是<b>近 3 年安省毕业生</b>：毕业于安省合格院校，学历为 ≥2 年全日制学位/文凭、安省学院研究生证书（OCGC）、硕士或博士</span></label>
-          <div class="q"><label for="exp">工作经验要求</label>
-            <div><select id="exp"></select></div>
+          <div class="q"><label for="joemp">雇主符合 OINP 要求</label>
+            <div class="ctl"><select id="joemp"><option value="">请选择</option><option value="1">是</option><option value="0">否 / 不确定</option></select><span class="pts" id="pts-joemp"></span></div>
+            <span class="hint">经营满 3 年、在安省有工作场所、无未结劳工或安全令、不是安省公务员体系（OPS），并已在雇主门户提交 job offer。</span>
+          </div>
+          <div class="q"><label for="lic">职位是否需要执照</label>
+            <div class="ctl"><select id="lic"><option value="na">不需要强制执照</option><option value="yes">需要，我已持有有效执照</option><option value="no">需要，但我还没有</option></select><span class="pts" id="pts-lic"></span></div>
+          </div>
+          <div class="q"><label for="wage">Job offer 时薪</label>
+            <div class="ctl"><select id="wage"><option value="">请选择</option><option value="40">$40 及以上</option><option value="35">$35 – 39.99</option><option value="30">$30 – 34.99</option><option value="25">$25 – 29.99</option><option value="20">$20 – 24.99</option><option value="0">低于 $20</option></select><span class="pts" id="pts-wage"></span></div>
+          </div>
+          <div class="q"><label for="exp">满足哪条工作经验要求</label>
+            <div class="ctl"><select id="exp"></select><span class="pts" id="pts-exp"></span></div>
             <span class="hint" id="expHint"></span>
+          </div>
+          <div class="q"><label for="mpos">在 job offer 职位已全职工作</label>
+            <div class="ctl"><select id="mpos"><option value="">请选择</option><option value="25">24 个月以上</option><option value="13">13 – 24 个月</option><option value="6">6 – 12 个月</option><option value="3">3 – 5 个月</option><option value="0">不足 3 个月 / 还没在这个职位工作</option></select><span class="pts" id="pts-mpos"></span></div>
+          </div>
+          <div class="q" id="row-mon"><label for="mon">在安省全职工作总时长</label>
+            <div class="ctl"><select id="mon"><option value="">请选择</option><option value="25">24 个月以上</option><option value="13">13 – 24 个月</option><option value="6">6 – 12 个月</option><option value="0">不足 6 个月</option></select><span class="pts" id="pts-mon"></span></div>
+            <span class="hint">职位内不足 6 个月时，改按在安省的全部工作经验计分（兼职可折算）。</span>
           </div>
         </div>
 
         <div id="docQ" hidden>
-          <label class="ck"><input type="checkbox" id="ohip"><span>持有 OHIP 计费号码（可按《健康保险法》获得公费医疗付款）</span></label>
-          <label class="ck"><input type="checkbox" id="cpso"><span>持有 CPSO 独立执业、学术执业或临时注册证书，且会员资格良好</span></label>
-          <label class="ck"><input type="checkbox" id="pg"><span>我只持有毕业后教育执照（postgraduate education licence）</span></label>
-        </div>
-
-        <div class="q"><span class="ql">语言成绩（四项中最低 CLB）</span>
-          <div class="pair">
-            <select id="en" aria-label="英语最低 CLB"><option value="0">英语：无成绩</option><option value="3">英语 CLB 3 或以下</option><option value="4">英语 CLB 4</option><option value="5">英语 CLB 5</option><option value="6">英语 CLB 6</option><option value="7">英语 CLB 7</option><option value="8">英语 CLB 8</option><option value="9">英语 CLB 9+</option></select>
-            <select id="fr" aria-label="法语最低 CLB"><option value="0">法语：无成绩</option><option value="3">法语 CLB 3 或以下</option><option value="4">法语 CLB 4</option><option value="5">法语 CLB 5</option><option value="6">法语 CLB 6</option><option value="7">法语 CLB 7</option><option value="8">法语 CLB 8</option><option value="9">法语 CLB 9+</option></select>
+          <div class="q"><label for="ohip">持有 OHIP 计费号码</label>
+            <div class="ctl"><select id="ohip"><option value="">请选择</option><option value="1">是</option><option value="0">否</option></select><span class="pts" id="pts-ohip"></span></div>
           </div>
-          <span class="hint">认可 IELTS General、CELPIP General、PTE Core、TEF/TCF Canada；考试日期须在递交前 2 年内。</span>
+          <div class="q"><label for="cpso">CPSO 注册证书</label>
+            <div class="ctl"><select id="cpso"><option value="">请选择</option><option value="1">独立执业 / 学术执业 / 临时注册，资格良好</option><option value="pg">只有毕业后教育执照</option><option value="0">没有</option></select><span class="pts" id="pts-cpso"></span></div>
+          </div>
+          <div class="q"><label for="mprac">在安省累计执业</label>
+            <div class="ctl"><select id="mprac"><option value="">请选择</option><option value="25">24 个月以上</option><option value="13">13 – 24 个月</option><option value="6">6 – 12 个月</option><option value="0">不足 6 个月</option></select><span class="pts" id="pts-mprac"></span></div>
+          </div>
         </div>
-        <div class="q"><label for="edu">最高学历</label>
-          <div class="pair"><select id="edu"></select>
-            <select id="where" aria-label="学历来源"><option value="ca">加拿大院校</option><option value="eca">海外学历，有 5 年内 ECA</option><option value="noeca">海外学历，没有 ECA</option></select></div>
-        </div>
-        <div class="q"><label for="status">在加拿大的身份</label>
-          <div><select id="status"><option value="wp">有效工签（含维持身份）</option><option value="sp">有效学签</option><option value="vr">访客身份</option><option value="out">人在加拿大境外</option><option value="none">在加拿大但无合法身份</option></select></div>
-        </div>
-        <label class="ck" id="intentRow"><input type="checkbox" id="intent"><span>我计划获得永居后在安省生活和工作</span></label>
 
-        <div class="verdict" id="verdict" aria-live="polite"></div>
+        <div class="q"><label for="earn">加拿大年收入（近 5 年最高一年）</label>
+          <div class="ctl"><select id="earn"><option value="">请选择</option><option value="80000">$80,000 及以上</option><option value="70000">$70,000 – 79,999</option><option value="50000">$50,000 – 69,999</option><option value="30000">$30,000 – 49,999</option><option value="0">低于 $30,000 / 没有加拿大收入</option></select><span class="pts" id="pts-earn"></span></div>
+          <span class="hint">以 CRA 税单（Notice of Assessment）为准。</span>
+        </div>
+        <div class="q"><label for="reg">工作地点</label>
+          <div class="ctl"><select id="reg"><option value="">请选择</option></select><span class="pts" id="pts-reg"></span></div>
+          <span class="hint">按 job offer 的工作地点；医生按 OHIP 执业地址。各区包含哪些城市见 <a href="#regions">地区划分</a>。</span>
+        </div>
       </section>
 
-      <!-- B. 打分 -->
-      <section class="sec" id="secB">
-        <h2>第二步 · 详细打分 <small>满分 <span id="maxB">132</span></small></h2>
-        <p class="lead">共 4 类 11 项。标“自动”的因素由第一步答案带入，其余在卡片中填写。</p>
-        <p class="dimnote">你目前不符合资格，以下分数仅供参考，不能用于注册 EOI。</p>
-        <div id="groups"></div>
+      <section class="sec">
+        <h2>学历<span class="sub" id="sub-edu"></span></h2>
+        <div class="q"><label for="edu">最高学历</label>
+          <div class="ctl"><select id="edu"></select><span class="pts" id="pts-edu"></span></div>
+        </div>
+        <div class="q"><label for="where">最高学历在哪里取得</label>
+          <div class="ctl"><select id="where"><option value="ca">加拿大院校</option><option value="eca">海外，有 5 年内的 ECA 认证</option><option value="noeca">海外，没有 ECA</option></select><span class="pts" id="pts-where"></span></div>
+          <span class="hint">海外学历须由 WES、ICAS、ICES、IQAS、多大 CES 等机构做 ECA，才能计分和满足学历要求。</span>
+        </div>
+        <div class="q"><label for="cred">加拿大专上学历数量</label>
+          <div class="ctl"><select id="cred"><option value="">请选择</option><option value="2">2 个或以上</option><option value="1">1 个</option><option value="0">没有</option></select><span class="pts" id="pts-cred"></span></div>
+          <span class="hint">合格加拿大院校、至少 1 年全日制。见 <a href="#schools">合格院校</a>。</span>
+        </div>
+        <div class="q" id="row-rg"><label for="rg">近 3 年安省毕业生</label>
+          <div class="ctl"><select id="rg"><option value="0">否</option><option value="1">是</option></select><span class="pts" id="pts-rg"></span></div>
+          <span class="hint">安省合格院校毕业，且为 ≥2 年全日制学位/文凭、OCGC、硕士或博士。可免语言考试，并可用 3 个月工作经验路径。</span>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>语言<span class="sub" id="sub-lang"></span></h2>
+        <div class="q"><label for="en">英语（四项中最低 CLB）</label>
+          <div class="ctl"><select id="en"><option value="0">没有成绩</option><option value="3">CLB 3 或以下</option><option value="4">CLB 4</option><option value="5">CLB 5</option><option value="6">CLB 6</option><option value="7">CLB 7</option><option value="8">CLB 8</option><option value="9">CLB 9 或以上</option></select><span class="pts" id="pts-en"></span></div>
+          <span class="hint">IELTS General、CELPIP General、PTE Core，考试须在递交前 2 年内。</span>
+        </div>
+        <div class="q"><label for="fr">法语（四项中最低 CLB）</label>
+          <div class="ctl"><select id="fr"><option value="0">没有成绩</option><option value="3">CLB 3 或以下</option><option value="4">CLB 4</option><option value="5">CLB 5</option><option value="6">CLB 6</option><option value="7">CLB 7</option><option value="8">CLB 8</option><option value="9">CLB 9 或以上</option></select><span class="pts" id="pts-fr"></span></div>
+          <span class="hint">TEF Canada 或 TCF Canada。英法都达 CLB 6 可多拿“双语” 5 分。</span>
+        </div>
       </section>
     </form>
 
@@ -113,10 +153,11 @@
       <div class="head">
         <div class="lbl">预估 EOI 总分</div>
         <div class="total"><span class="num" id="tot">0</span><small>/ <span id="max">132</span> 分</small></div>
-        <span class="pill" id="pill">待填写</span>
+        <span class="pill" id="pill">资格待确认</span>
         <div class="meter"><i id="meterBar" style="width:0"></i></div>
       </div>
       <div class="body">
+        <div class="verdict" id="verdict"></div>
         <div class="bars" id="bars"></div>
         <table class="lines"><tbody id="lines"></tbody></table>
         <div class="acts">

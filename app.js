@@ -61,35 +61,6 @@ const F = [
   {id:'reg',g:'reg',name:'工作地点所在地区',max:15,radio:true,note:'按 job offer 的工作地点；医生按 OHIP 执业地址。',
    opts:REG.map(r=>[r[0],r[1],r[2]]),pick:s=>s.reg}
 ];
-
-const PRESETS = [
-  {n:'安省应届硕士',v:{type:'job',noc:'21232',joft:1,joemp:1,lic:'na',rg:1,exp:'grad3',en:7,fr:0,edu:'master',where:'ca',status:'wp',intent:1,wage:35,mpos:4,mon:8,earn:32000,cred:'1',reg:'gta'}},
-  {n:'工作 2 年（大专+工签）',v:{type:'job',noc:'13100',joft:1,joemp:1,lic:'na',rg:1,exp:'six',en:7,fr:0,edu:'college',where:'ca',status:'wp',intent:1,wage:27,mpos:26,mon:30,earn:55000,cred:'1',reg:'to'}},
-  {n:'技工（焊工）',v:{type:'job',noc:'72106',joft:1,joemp:1,lic:'na',rg:0,exp:'two',en:5,fr:0,edu:'hs',where:'eca',status:'wp',intent:1,wage:30,mpos:14,mon:24,earn:60000,cred:'0',reg:'sw'}},
-  {n:'海外工程师',v:{type:'job',noc:'21300',joft:1,joemp:1,lic:'na',rg:0,exp:'two',en:9,fr:6,edu:'master',where:'eca',status:'out',intent:1,wage:42,mpos:0,mon:0,earn:0,cred:'0',reg:'east'}},
-  {n:'护理助理 PSW',v:{type:'job',noc:'33102',joft:1,joemp:1,lic:'na',rg:0,exp:'six',en:6,fr:0,edu:'college',where:'ca',status:'wp',intent:1,wage:23,mpos:10,mon:18,earn:40000,cred:'1',reg:'north'}},
-  {n:'卡车司机',v:{type:'job',noc:'73300',joft:1,joemp:1,lic:'yes',rg:0,exp:'six',en:5,fr:0,edu:'hs',where:'eca',status:'wp',intent:1,wage:28,mpos:8,mon:12,earn:52000,cred:'0',reg:'central'}},
-  {n:'自雇医生',v:{type:'doc',noc:'31102',ohip:1,cpso:1,pg:0,en:9,fr:0,edu:'phd',where:'eca',status:'wp',mprac:30,earn:250000,cred:'0',reg:'north'}}
-];
-
-/* ---------- 构建 ---------- */
-$('edu').innerHTML = EDU.map(e=>`<option value="${e[0]}">${e[1]}</option>`).join('');
-$('presets').insertAdjacentHTML('beforeend', PRESETS.map((p,i)=>`<button type="button" class="chip" data-i="${i}">${p.n}</button>`).join(''));
-
-const optList = f => f.opts.map(o=>`<li data-k="${o[0]}">${f.radio?`<label><input type="radio" name="${f.id}" id="${f.id}-${o[0]}" value="${o[0]}">${o[1]}</label>`:`<span>${o[1]}</span>`}<b>${o[2]}</b></li>`).join('');
-const numIn = a => a?`<label class="fn" for="${a[0]}">${a[1]}</label><input type="number" id="${a[0]}" min="0" step="any" inputmode="decimal">`:'';
-$('groups').innerHTML = GROUPS.map(([g,gn])=>{
-  const fs = F.filter(f=>f.g===g);
-  return `<div class="grp"><h3>${gn}<span>满分 ${fs.filter(f=>f.id!=='prac').reduce((a,f)=>a+f.max,0)}</span></h3><div class="facs">${fs.map(f=>`
-    <div class="fac" id="fac-${f.id}"><div class="fh"><h4>${f.name}</h4><span class="got" id="got-${f.id}">0</span></div>
-    <p class="fn">${f.auto?'<b>自动</b> · ':''}${f.note}</p>${numIn(f.input)}${numIn(f.input2)}<ul class="opts">${optList(f)}</ul></div>`).join('')}</div></div>`;
-}).join('');
-
-$('factorTables').innerHTML = GROUPS.map(([g,gn])=>`<h2>${gn}</h2>`+F.filter(f=>f.g===g).map(f=>`<h3>${f.name} <small>（最高 ${f.max} 分）</small></h3><p>${f.note}</p><div class="scroll"><table class="t"><thead><tr><th>条件</th><th>分数</th></tr></thead><tbody>${f.opts.map(o=>`<tr><td>${o[1]}</td><td class="p">${o[2]}</td></tr>`).join('')}</tbody></table></div>`).join('')).join('')
-  + '<p class="note">如同时考了英语和法语，按 CLB 较高的考试计分；不接受学术类或单项重考成绩。</p>';
-
-$('regionCards').innerHTML = REG.map(r=>`<div style="--c:${r[4]}"><h3>${r[1]}<b>${r[2]} 分</b></h3><p>${r[3]}</p></div>`).join('');
-
 const PROV = [
   ['Alberta','学院：Bow Valley College、Keyano College、Lakeland College、Lethbridge College、Medicine Hat College、NAIT、NorQuest College、Northern Lakes College、Olds College、Portage College、Red Deer College、SAIT。大学：Athabasca University、MacEwen University、Mount Royal University、University of Alberta、University of Calgary、University of Lethbridge。'],
   ['British Columbia','学院：BCIT、Camosun College、College of New Caledonia、College of the Rockies、Douglas College、Justice Institute of BC、Langara College、Nicola Valley Institute of Technology、North Island College、Northern Lights College、Okanagan College、Selkirk College、Vancouver Community College。大学：Capilano University、Emily Carr、Kwantlen Polytechnic University、Royal Roads University、Simon Fraser University、Thompson Rivers University、UBC、UNBC、University of the Fraser Valley、University of Victoria、Vancouver Island University。'],
@@ -105,6 +76,25 @@ const PROV = [
 ];
 $('provs').innerHTML = PROV.map(p=>`<details><summary>${p[0]}</summary><p>${p[1]}</p></details>`).join('');
 
+const PRESETS = [
+  {n:'安省应届硕士',v:{type:'job',noc:'21232',joft:'1',joemp:'1',lic:'na',rg:'1',exp:'grad3',en:'7',fr:'0',edu:'master',where:'ca',status:'wp',intent:'1',wage:'35',mpos:'3',mon:'6',earn:'30000',cred:'1',reg:'gta'}},
+  {n:'工作 2 年（大专+工签）',v:{type:'job',noc:'13100',joft:'1',joemp:'1',lic:'na',rg:'1',exp:'six',en:'7',fr:'0',edu:'college',where:'ca',status:'wp',intent:'1',wage:'25',mpos:'25',mon:'25',earn:'50000',cred:'1',reg:'to'}},
+  {n:'技工（焊工）',v:{type:'job',noc:'72106',joft:'1',joemp:'1',lic:'na',rg:'0',exp:'two',en:'5',fr:'0',edu:'hs',where:'eca',status:'wp',intent:'1',wage:'30',mpos:'13',mon:'13',earn:'50000',cred:'0',reg:'sw'}},
+  {n:'海外工程师',v:{type:'job',noc:'21300',joft:'1',joemp:'1',lic:'na',rg:'0',exp:'two',en:'9',fr:'6',edu:'master',where:'eca',status:'out',intent:'1',wage:'40',mpos:'0',mon:'0',earn:'0',cred:'0',reg:'east'}},
+  {n:'护理助理 PSW',v:{type:'job',noc:'33102',joft:'1',joemp:'1',lic:'na',rg:'0',exp:'six',en:'6',fr:'0',edu:'college',where:'ca',status:'wp',intent:'1',wage:'20',mpos:'6',mon:'13',earn:'30000',cred:'1',reg:'north'}},
+  {n:'卡车司机',v:{type:'job',noc:'73300',joft:'1',joemp:'1',lic:'yes',rg:'0',exp:'six',en:'5',fr:'0',edu:'hs',where:'eca',status:'wp',intent:'1',wage:'25',mpos:'6',mon:'6',earn:'50000',cred:'0',reg:'central'}},
+  {n:'自雇医生',v:{type:'doc',noc:'31102',ohip:'1',cpso:'1',en:'9',fr:'0',edu:'phd',where:'eca',status:'wp',mprac:'25',earn:'80000',cred:'0',reg:'north'}}
+];
+
+/* ---------- 构建 ---------- */
+$('edu').innerHTML = '<option value="">请选择</option>' + EDU.map(e=>`<option value="${e[0]}">${e[1]}</option>`).join('');
+$('reg').insertAdjacentHTML('beforeend', REG.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join(''));
+$('presets').insertAdjacentHTML('beforeend', PRESETS.map((p,i)=>`<button type="button" class="chip" data-i="${i}">${p.n}</button>`).join(''));
+
+$('factorTables').innerHTML = GROUPS.map(([g,gn])=>`<h2>${gn}</h2>`+F.filter(f=>f.g===g).map(f=>`<h3>${f.name} <small>（最高 ${f.max} 分）</small></h3><p>${f.note}</p><div class="scroll"><table class="t"><thead><tr><th>条件</th><th>分数</th></tr></thead><tbody>${f.opts.map(o=>`<tr><td>${o[1]}</td><td class="p">${o[2]}</td></tr>`).join('')}</tbody></table></div>`).join('')).join('')
+  + '<p class="note">如同时考了英语和法语，按 CLB 较高的考试计分；不接受学术类或单项重考成绩。</p>';
+$('regionCards').innerHTML = REG.map(r=>`<div style="--c:${r[4]}"><h3>${r[1]}<b>${r[2]} 分</b></h3><p>${r[3]}</p></div>`).join('');
+
 /* ---------- NOC ---------- */
 function nocInfo(c){
   if(!/^\d{5}$/.test(c)) return null;
@@ -116,123 +106,133 @@ function nocInfo(c){
 function syncNoc(){
   const c=$('noc').value.trim(), i=nocInfo(c);
   ['teer','cat','trade'].forEach(id=>$(id).disabled=!!i);
-  if(i){$('teer').value=i.teer;$('cat').value=i.cat;$('trade').checked=i.trade;
-    $('nocMsg').textContent=`TEER ${i.teer} · 大类 ${i.cat} · ${i.trade?'技工职业':'非技工职业'}${i.truck?' · 卡车/巴士司机特殊规则':''}`;}
-  else $('nocMsg').textContent = c? '请输入有效的 5 位 NOC（第 2 位为 0–5），或手动选择下方 TEER 和大类' : '输入后自动判断 TEER、大类和是否技工职业';
+  if(i){$('teer').value=i.teer;$('cat').value=i.cat;$('trade').value=i.trade?'1':'0';
+    $('nocMsg').textContent=`已识别：TEER ${i.teer} · 大类 ${i.cat} · ${i.trade?'技工职业':'非技工职业'}${i.truck?' · 卡车/巴士司机须满足职位内 6 个月经验':''}`;}
+  else $('nocMsg').textContent = c ? '请输入有效的 5 位 NOC（第 2 位为 0–5），或在下面手动选择 TEER 和大类' : '填了会自动带出 TEER、大类和是否技工职业';
   syncExp();
 }
 function syncExp(){
-  const t=$('teer').value, el=$('exp'), cur=el.value;
-  const o = t!=='' && +t>=4
-    ? [['nine','递交前 2 年内，在 job offer 职位累计全职 ≥9 个月'],['none','不满足']]
-    : [['six','递交前 12 个月内，在 job offer 职位连续全职 ≥6 个月'],['grad3','安省应届生：职位内连续全职 ≥3 个月'],['two','递交前 5 年内，同 NOC 累计全职 ≥2 年'],['none','以上都不满足']];
+  const t=$('teer').value, el=$('exp'), cur=el.value, low=t!==''&&+t>=4;
+  const o = low
+    ? [['','请选择'],['nine','递交前 2 年内，职位内累计全职 ≥9 个月'],['none','不满足']]
+    : [['','请选择'],['six','递交前 12 个月内，职位内连续全职 ≥6 个月'],['grad3','安省应届生：职位内连续全职 ≥3 个月'],['two','递交前 5 年内，同 NOC 累计全职 ≥2 年'],['none','以上都不满足']];
   el.innerHTML=o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
-  el.value = o.some(x=>x[0]===cur)?cur:o[0][0];
-  $('expHint').textContent = t!==''&&+t>=4 ? 'TEER 4、5 职位只有这一条路径。' : '如职位需要强制执照且你已持有，可免工作经验（卡车/巴士司机除外）。';
+  el.value = o.some(x=>x[0]===cur)?cur:'';
+  $('expHint').textContent = low ? 'TEER 4、5 职位只有这一条路径。' : '职位需要强制执照且你已持有，可免工作经验（卡车/巴士司机除外）。';
 }
 
 /* ---------- 读取 ---------- */
-const num = id => Math.max(0, parseFloat($(id).value)||0);
+const IDS=['type','noc','teer','cat','trade','joft','joemp','lic','wage','exp','mpos','mon','ohip','cpso','mprac','earn','reg','edu','where','cred','rg','en','fr','status','intent'];
 function read(){
-  const c=$('noc').value.trim(), i=nocInfo(c);
-  return {
-    type:document.querySelector('input[name=type]:checked').value,
-    teer:$('teer').value===''?'':+$('teer').value, cat:$('cat').value===''?'':+$('cat').value,
-    trade:$('trade').checked, truck:!!(i&&i.truck),
-    joft:$('joft').checked, joemp:$('joemp').checked, lic:$('lic').value, rg:$('rg').checked, exp:$('exp').value,
-    ohip:$('ohip').checked, cpso:$('cpso').checked, pg:$('pg').checked,
-    en:+$('en').value, fr:+$('fr').value, edu:$('edu').value, where:$('where').value, status:$('status').value, intent:$('intent').checked,
-    wage:num('wage'), mpos:num('mpos'), mon:num('mon'), mprac:num('mprac'), earn:num('earn'),
-    cred:(document.querySelector('input[name=cred]:checked')||{}).value||null,
-    reg:(document.querySelector('input[name=reg]:checked')||{}).value||null
-  };
+  const r={}; IDS.forEach(id=>r[id]=$(id).value.trim());
+  const i=nocInfo(r.noc), n=x=>+x||0;
+  return {raw:r, type:r.type,
+    teer:r.teer===''?'':+r.teer, cat:r.cat===''?'':+r.cat, trade:r.trade==='1', truck:!!(i&&i.truck),
+    joft:r.joft, joemp:r.joemp, lic:r.lic, rg:r.rg==='1', exp:r.exp, ohip:r.ohip, cpso:r.cpso,
+    en:n(r.en), fr:n(r.fr), edu:r.edu, where:r.where, status:r.status, intent:r.intent,
+    wage:n(r.wage), mpos:n(r.mpos), mon:n(r.mon), mprac:n(r.mprac), earn:n(r.earn),
+    cred:r.cred||null, reg:r.reg||null};
 }
+/* 每个打分因素需要哪些题已作答 */
+const NEED={teer:['teer'],cat:['cat'],wage:['wage'],onexp:['mpos'],prac:['mprac'],earn:['earn'],stat:['status'],edu:['edu'],cred:['cred'],reg:['reg']};
 
-/* ---------- 资格 ---------- */
+/* ---------- 资格：[结果, 说明, 对应题目] ---------- */
+const yn=v=>v===''?null:v==='1';
 function elig(s){
-  const L=[]; const add=(ok,t)=>L.push([ok,t]);
+  const L=[]; const add=(ok,t,f)=>L.push([ok,t,f]);
   if(s.type==='doc'){
-    add(s.ohip,'持有 OHIP 计费号码');
-    add(s.cpso,'持有 CPSO 独立执业 / 学术执业 / 临时注册证书，会员资格良好');
-    add(!s.pg,s.pg?'只持有毕业后教育执照，不能以自雇医生申请（可凭雇主 job offer 申请）':'不是仅持毕业后教育执照');
+    add(yn(s.ohip),'持有 OHIP 计费号码','ohip');
+    add(s.cpso===''?null:s.cpso==='1', s.cpso==='pg'?'只持毕业后教育执照，不能以自雇医生申请（可凭雇主 job offer 申请）':'持有 CPSO 独立执业 / 学术执业 / 临时注册证书','cpso');
     return L;
   }
-  add(s.joft,'Job offer 为安省全职、永久职位');
-  add(s.joemp,'雇主满足经营年限、安省工作场所等要求，且非 OPS');
-  if(s.teer===''){add(null,'请填写 NOC 或选择 TEER，才能判断经验、语言和学历要求');}
+  add(yn(s.joft),'Job offer 为安省全职、永久职位','joft');
+  add(yn(s.joemp),'雇主符合 OINP 要求','joemp');
+  if(s.teer===''){add(null,'填写 NOC 或选择 TEER 后，才能判断经验、语言和学历要求','teer');}
   else{
-    const hi=s.teer<=3, licOK=s.lic==='yes';
-    let eok, et;
-    if(!hi){eok=s.exp==='nine';et='工作经验：TEER 4/5 需职位内 2 年内累计全职 ≥9 个月';}
-    else if(s.truck){eok=s.exp==='six';et='工作经验：卡车/巴士司机必须在职位内连续全职 ≥6 个月';}
-    else if(s.exp==='grad3'&&!s.rg){eok=licOK;et='工作经验：“3 个月”路径仅限近 3 年安省毕业生'+(licOK?'（但你持有强制执照，可豁免）':'');}
-    else{eok=s.exp!=='none'||licOK;et='工作经验'+(s.exp==='none'&&licOK?'：持有强制执照，豁免':'：满足所选路径');}
-    if(!eok&&!et.includes('需')&&!et.includes('必须')&&!et.includes('仅限')) et='工作经验：未满足任何一条路径';
-    add(eok,et);
-    if(s.lic==='no') add(false,'职位需要强制执照，但你尚未持有');
+    const hi=s.teer<=3, lic=s.lic==='yes';
+    let ok, t;
+    if(s.exp===''){ok=lic&&hi&&!s.truck?true:null;t=ok?'工作经验：持有强制执照，豁免':'请选择满足哪条工作经验要求';}
+    else if(!hi){ok=s.exp==='nine';t='工作经验：TEER 4/5 须职位内 2 年内累计全职 ≥9 个月';}
+    else if(s.truck){ok=s.exp==='six';t='工作经验：卡车/巴士司机必须职位内连续全职 ≥6 个月';}
+    else if(s.exp==='grad3'&&!s.rg){ok=lic;t=lic?'工作经验：持有强制执照，豁免':'工作经验：3 个月路径仅限近 3 年安省毕业生';}
+    else if(s.exp==='none'){ok=lic;t=lic?'工作经验：持有强制执照，豁免':'工作经验：未满足任何一条路径';}
+    else{ok=true;t='工作经验：满足';}
+    add(ok,t,'exp');
+    if(s.lic==='no') add(false,'职位需要强制执照，但你尚未持有','lic');
     const best=Math.max(s.en,s.fr), need=hi?(s.trade?5:6):4, lok=best>=need||(hi&&s.rg);
-    add(lok,`语言：四项最低 CLB ${need}${hi?(s.trade?'（技工职业）':''):'（TEER 4/5）'}${hi&&s.rg?'，安省应届生免考':''}${lok?'':`，你目前是 ${best?('CLB '+best):'无成绩'}`}`);
-    const rank=(EDU.find(e=>e[0]===s.edu)||[0,0,0,0])[3], valid=s.where!=='noeca';
-    const hs=rank>=1&&valid, ps=rank>=2&&valid;
-    let dok, dt;
-    if(hi&&!s.trade){dok=ps||(licOK&&!s.truck);dt='学历：需至少 1 年全日制专上学历';}
-    else{dok=hs||(hi&&licOK&&!s.truck);dt='学历：需高中或同等学历';}
-    if(!dok&&!valid&&rank>=1) dt+='（海外学历须有 ECA）';
-    if(dok&&licOK&&!(hi&&!s.trade?ps:hs)) dt+='，持强制执照可满足';
-    add(dok,dt);
+    add(lok,`语言：四项最低 CLB ${need}${hi&&s.trade?'（技工职业）':''}${!hi?'（TEER 4/5）':''}${hi&&s.rg&&best<need?'，安省应届生免考':''}${lok?'':`，你目前是 ${best?'CLB '+best:'无成绩'}`}`,'en');
+    if(s.edu===''){add(null,'请选择最高学历','edu');}
+    else{
+      const rank=(EDU.find(e=>e[0]===s.edu)||[0,0,0,0])[3], valid=s.where!=='noeca';
+      const hs=rank>=1&&valid, ps=rank>=2&&valid, lx=lic&&hi&&!s.truck;
+      const dok = hi&&!s.trade ? (ps||lx) : (hs||lx);
+      let t2 = hi&&!s.trade ? '学历：须至少 1 年全日制专上学历' : '学历：须高中或同等学历';
+      if(!dok&&!valid&&rank>=1) t2+='（海外学历须有 ECA）';
+      add(dok,t2,!dok&&!valid?'where':'edu');
+    }
   }
-  add(s.status!=='none',s.status==='none'?'在加拿大境内必须有合法身份':'合法身份：符合');
-  add(s.intent,'有意在安省生活和工作');
+  add(s.status===''?null:s.status!=='none', s.status==='none'?'在加拿大境内必须有合法身份':'在加拿大的身份','status');
+  add(yn(s.intent),'有意在安省生活和工作','intent');
   return L;
 }
 
 /* ---------- 渲染 ---------- */
+const SEC={who:['stat'],work:['teer','cat','wage','onexp','prac','earn','reg'],edu:['edu','cred'],lang:['lang','two']};
 let last={};
+function badge(id,html,cls){const b=$('pts-'+id);if(b){b.innerHTML=html;b.className='pts '+(cls||'');}}
 function update(){
   const s=read(), doc=s.type==='doc';
-  $('jobQ').hidden=doc; $('docQ').hidden=!doc; $('intentRow').hidden=doc;
-  const L=elig(s);
-  const bad=L.filter(x=>x[0]===false), pend=L.filter(x=>x[0]===null);
-  const st = bad.length?'no':pend.length?'pend':'ok';
-  const v=$('verdict'); v.className='verdict '+(st==='ok'?'ok':st==='no'?'no':'');
-  v.innerHTML = `<h3>${st==='ok'?'符合打分资格，请继续第二步':st==='no'?'抱歉，你目前不符合资格':'请完成上面的问题'}</h3>`
-    + (st==='no'?'<p style="margin:0">以下条件未满足：</p>':'')
-    + `<ul class="checks">${(st==='no'?bad:L).map(x=>`<li class="${x[0]===true?'y':x[0]===false?'n':'p'}">${esc(x[1])}</li>`).join('')}</ul>`;
-  $('secB').classList.toggle('dim',st==='no');
+  $('jobQ').hidden=doc; $('docQ').hidden=!doc; $('row-intent').hidden=doc; $('row-rg').hidden=doc;
+  $('row-mon').hidden=doc||s.raw.mpos===''||s.mpos>=6;
+  document.querySelectorAll('.pts').forEach(b=>{b.textContent='';b.className='pts';});
+  document.querySelectorAll('.q.fail').forEach(q=>q.classList.remove('fail'));
 
-  let tot=0,max=0; const gs={}, rows=[];
+  /* 打分 */
+  let tot=0,max=0; const gs={}, rows=[], fp={};
   F.forEach(f=>{
     const na=(doc&&(f.id==='wage'||f.id==='onexp'))||(!doc&&f.id==='prac');
-    const card=$('fac-'+f.id);
-    card.hidden = (doc&&f.id==='onexp')||(!doc&&f.id==='prac');
-    card.classList.toggle('na',na);
-    const k=na?null:f.pick(s), o=f.opts.find(x=>x[0]===k), p=o?o[2]:0;
-    card.querySelectorAll('li').forEach(li=>{const on=li.dataset.k===k;li.classList.toggle('on',on);const r=li.querySelector('input');if(r){r.checked=on;}});
-    $('got-'+f.id).innerHTML = na?'<small>不适用</small>':`${p}<small> / ${f.max}</small>`;
-    if(!na){tot+=p;max+=f.max;gs[f.g]=gs[f.g]||[0,0];gs[f.g][0]+=p;gs[f.g][1]+=f.max;rows.push([f.name,p,f.max,o?o[1]:'未选择']);}
+    if(na) return;
+    const blank=(NEED[f.id]||[]).some(id=>s.raw[id]==='');
+    const k=blank?null:f.pick(s), o=f.opts.find(x=>x[0]===k), p=o?o[2]:0;
+    fp[f.id]=p; tot+=p; max+=f.max;
+    gs[f.g]=gs[f.g]||[0,0]; gs[f.g][0]+=p; gs[f.g][1]+=f.max;
+    rows.push([f.name,p,f.max,o?o[1]:'未选择']);
   });
-  $('tot').textContent=tot; $('max').textContent=max; $('maxB').textContent=max;
+  const pb=(id,f)=>{const F1=F.find(x=>x.id===f);badge(id,`+${fp[f]??0}<small>/${F1.max}</small>`,fp[f]?'':'zero');};
+  pb('teer','teer'); pb('cat','cat'); pb('earn','earn'); pb('reg','reg'); pb('status','stat'); pb('edu','edu'); pb('cred','cred');
+  if(!doc){pb('wage','wage'); pb(s.mpos>=6||s.raw.mpos===''?'mpos':'mon','onexp');} else pb('mprac','prac');
+  badge('en',`语言 +${fp.lang}`,fp.lang?'':'zero'); badge('fr',`双语 +${fp.two}`,fp.two?'':'zero');
+  Object.entries(SEC).forEach(([k,ids])=>{const a=ids.filter(i=>i in fp);$('sub-'+k).textContent=`${a.reduce((x,i)=>x+fp[i],0)} / ${a.reduce((x,i)=>x+F.find(f=>f.id===i).max,0)} 分`;});
+
+  /* 资格 */
+  const L=elig(s), bad=L.filter(x=>x[0]===false), pend=L.filter(x=>x[0]===null);
+  const st=bad.length?'no':pend.length?'pend':'ok';
+  L.forEach(([ok,t,f])=>{
+    const b=$('pts-'+f);
+    if(ok===false){const q=$(f).closest('.q');if(q)q.classList.add('fail');}
+    if(b&&!b.innerHTML) badge(f,ok===true?'✓ 符合':ok===false?'✕ 不符合':'',ok===true?'ok':ok===false?'no':'');
+    else if(b&&ok===false) b.classList.add('no');
+  });
+  const v=$('verdict'); v.className='verdict '+(st==='ok'?'ok':st==='no'?'no':'');
+  v.innerHTML = st==='ok' ? '<h3>符合打分资格</h3><p>你满足 Workforce Priority 的各项申请条件，可以注册 EOI。</p>'
+    : st==='no' ? `<h3>抱歉，你目前不符合资格</h3><p>以下条件未满足，分数仅供参考：</p><ul class="checks">${bad.map(x=>`<li class="n">${esc(x[1])}</li>`).join('')}</ul>`
+    : `<h3>资格待确认</h3><p>还有 ${pend.length} 项未回答：</p><ul class="checks">${pend.map(x=>`<li class="p">${esc(x[1])}</li>`).join('')}</ul>`;
+
+  $('tot').textContent=tot; $('max').textContent=max;
   $('meterBar').style.width=(max?tot/max*100:0)+'%';
   const pill=$('pill'); pill.className='pill '+(st==='ok'?'ok':st==='no'?'no':'');
-  pill.textContent = st==='ok'?'符合资格':st==='no'?'不符合资格 · 分数仅供参考':'资格待确认';
+  pill.textContent = st==='ok'?'符合资格':st==='no'?'不符合资格':'资格待确认';
   $('bars').innerHTML=GROUPS.map(([g,gn])=>{const x=gs[g]||[0,0];return `<div class="bar"><span>${gn.split(' ')[0]}</span><span class="tr"><i style="width:${x[1]?x[0]/x[1]*100:0}%"></i></span><b>${x[0]} / ${x[1]}</b></div>`}).join('');
   $('lines').innerHTML=rows.map(r=>`<tr><td class="${r[1]?'':'z'}">${r[0]}</td><td class="${r[1]?'':'z'}">${r[1]} / ${r[2]}</td></tr>`).join('');
-  $('miniTot').textContent=tot; $('miniMax').textContent='/ '+max; $('miniSt').textContent=pill.textContent.split(' ·')[0];
-  last={s,tot,max,st,rows,bad};
+  $('miniTot').textContent=tot; $('miniMax').textContent='/ '+max; $('miniSt').textContent=pill.textContent;
+  last={tot,max,st,rows,bad};
 }
 
+const DEF={type:'job',lic:'na',trade:'0',where:'ca',rg:'0',en:'0',fr:'0'};
 function apply(v){
-  $('f').reset();
-  $('type-'+(v.type||'job')).checked=true;
-  $('noc').value=v.noc||'';
-  ['teer','cat'].forEach(id=>{$(id).disabled=false;$(id).value=''});
-  syncNoc();
-  ['joft','joemp','rg','ohip','cpso','pg','intent'].forEach(id=>$(id).checked=!!v[id]);
-  ['lic','en','fr','edu','where','status'].forEach(id=>{if(v[id]!==undefined)$(id).value=v[id]});
-  syncExp(); if(v.exp) $('exp').value=v.exp;
-  ['wage','mpos','mon','mprac','earn'].forEach(id=>$(id).value=v[id]??'');
-  if(v.cred) $('cred-'+v.cred).checked=true;
-  if(v.reg) $('reg-'+v.reg).checked=true;
+  IDS.forEach(id=>{$(id).disabled=false;$(id).value=''});
+  Object.entries({...DEF,...v}).forEach(([k,x])=>{if(k!=='exp'&&$(k))$(k).value=x;});
+  syncNoc(); $('exp').value=v.exp||'';
   update();
 }
 
